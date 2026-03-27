@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sohum Yoga | Goa, India</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ivory:#FAFAF6;--warm:#F3F0E8;--charcoal:#1C1B18;
+  --bronze:#7A6342;--bronze-dec:#937B5A;--bronze-on-dark:#B09A7A;
+  --saffron:#C17817;--saffron-soft:rgba(193,120,23,0.08);
+  --text-primary:#1C1B18;--text-secondary:#4A4540;--text-muted:#645E56;
+  --on-dark-primary:#FAFAF6;--on-dark-secondary:#CDCCC9;--on-dark-muted:#A8A7A5;
+  --on-dark-accent:#B09A7A;--on-dark-status:#8BAA7A;
+  --border-light:rgba(28,27,24,0.1);--border-dark:rgba(255,255,255,0.1);
+  /* Instrument Serif: ONLY at 20px (1.25rem) and above */
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'Figtree',system-ui,sans-serif;
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+}
+html{font-size:16px;scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:var(--sans);color:var(--text-primary);background:var(--ivory);line-height:1.7;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--bronze);color:var(--ivory)}
+img{max-width:100%;height:auto;display:block}a{color:inherit;text-decoration:none}button{cursor:pointer;border:none;background:none;font-family:inherit}
+.skip-link{position:absolute;top:-100%;left:50%;transform:translateX(-50%);background:var(--charcoal);color:var(--on-dark-primary);padding:.75rem 1.5rem;font-size:.85rem;z-index:999;transition:top .3s}.skip-link:focus{top:0}
+
+/* LAYOUT */
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(1.5rem,4vw,4rem)}
+.wrap--narrow{max-width:860px;margin:0 auto;padding:0 clamp(1.5rem,4vw,4rem)}
+.wrap--wide{max-width:1520px;margin:0 auto;padding:0 clamp(1.5rem,4vw,4rem)}
+
+/* TYPOGRAPHY — serif only 20px+ */
+.eyebrow{font-family:var(--sans);font-size:.72rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--bronze)}.eyebrow--on-dark{color:var(--on-dark-accent)}
+.display{font-family:var(--serif);font-size:clamp(2.4rem,5vw,4rem);font-weight:400;line-height:1.08;color:var(--text-primary)}
+.display--on-dark{color:var(--on-dark-primary)}
+.heading-lg{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:400;line-height:1.2;color:var(--text-primary)}
+/* Below 20px: all Figtree */
+.heading-sm{font-family:var(--sans);font-size:1.05rem;font-weight:500;line-height:1.35;color:var(--text-primary)}
+.body-text{font-size:1.05rem;font-weight:300;line-height:1.85;color:var(--text-secondary)}
+.body-sm{font-family:var(--sans);font-size:.9rem;font-weight:400;line-height:1.75;color:var(--text-muted)}
+
+/* INDIAN DECORATIVE ELEMENTS */
+.mandala-divider{width:48px;height:48px;margin:0 auto;opacity:.2;animation:spinSlow 40s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.lotus-line{display:flex;align-items:center;gap:1rem;justify-content:center;margin:2rem 0}
+.lotus-line::before,.lotus-line::after{content:'';width:60px;height:1px;background:var(--border-light)}
+.lotus-line svg{width:20px;height:20px;fill:var(--bronze-dec);opacity:.4}
+.section-ornament{text-align:center;margin-bottom:2.5rem}
+.section-ornament .dot-line{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:1rem}
+.section-ornament .dot-line span{width:4px;height:4px;border-radius:50%;background:var(--bronze-dec);opacity:.35}
+.section-ornament .dot-line span:nth-child(2){width:6px;height:6px;opacity:.5}
+
+/* SAFFRON ACCENT STRIP */
+.saffron-strip{height:3px;background:linear-gradient(90deg,transparent,var(--saffron),var(--bronze-dec),var(--saffron),transparent);opacity:.2}
+
+/* BUTTONS */
+.btn-primary{display:inline-flex;align-items:center;font-family:var(--sans);font-size:.72rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--on-dark-primary);background:var(--charcoal);padding:1.1rem 2.8rem;position:relative;overflow:hidden;transition:transform .3s var(--ease-out)}
+.btn-primary::after{content:'';position:absolute;inset:0;background:var(--bronze);transform:translateY(101%);transition:transform .5s var(--ease-out)}.btn-primary span{position:relative;z-index:1}.btn-primary:hover::after{transform:translateY(0)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:.75rem;font-family:var(--sans);font-size:.72rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--bronze);transition:gap .4s var(--ease-out)}.btn-ghost:hover{gap:1.25rem}
+.btn-ghost svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}.reveal-d3{transition-delay:.3s}.reveal-d4{transition-delay:.4s}
+.img-reveal{overflow:hidden}.img-reveal img{transform:scale(1.1);transition:transform 1.2s var(--ease-out)}.img-reveal.visible img{transform:scale(1)}
+/* Stagger list items */
+.stagger-list li{opacity:0;transform:translateX(-15px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
+.stagger-list.visible li{opacity:1;transform:translateX(0)}
+.stagger-list.visible li:nth-child(1){transition-delay:.05s}
+.stagger-list.visible li:nth-child(2){transition-delay:.1s}
+.stagger-list.visible li:nth-child(3){transition-delay:.15s}
+.stagger-list.visible li:nth-child(4){transition-delay:.2s}
+.stagger-list.visible li:nth-child(5){transition-delay:.25s}
+.stagger-list.visible li:nth-child(6){transition-delay:.3s}
+.stagger-list.visible li:nth-child(7){transition-delay:.35s}
+.stagger-list.visible li:nth-child(8){transition-delay:.4s}
+.stagger-list.visible li:nth-child(9){transition-delay:.45s}
+.stagger-list.visible li:nth-child(10){transition-delay:.5s}
+
+/* Horizontal line reveal */
+.line-reveal{width:0;height:1px;background:var(--bronze-dec);transition:width 1.2s var(--ease-out)}.line-reveal.visible{width:80px}
+
+/* Text shimmer on headings */
+.shimmer{background:linear-gradient(90deg,var(--text-primary) 0%,var(--bronze-dec) 50%,var(--text-primary) 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmerMove 4s linear infinite}
+@keyframes shimmerMove{to{background-position:-200% center}}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== NAV ===== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.5rem 0;transition:all .5s cubic-bezier(.4,0,.2,1)}
+.nav.scrolled{background:rgba(250,250,246,.95);backdrop-filter:blur(16px);padding:.85rem 0;border-bottom:1px solid var(--border-light)}
+.nav__inner{max-width:1520px;margin:0 auto;padding:0 clamp(1.5rem,4vw,4rem);display:flex;align-items:center;justify-content:space-between}
+/* Logo at 1.4rem = 22.4px → serif OK */
+.nav__logo{font-family:var(--serif);font-size:1.4rem;color:var(--on-dark-primary);transition:color .5s}.nav.scrolled .nav__logo{color:var(--charcoal)}
+/* Nav links < 20px → sans */
+.nav__links{display:flex;gap:2.5rem;list-style:none}.nav__links a{font-family:var(--sans);font-size:.7rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--on-dark-secondary);transition:color .3s}.nav__links a:hover{color:var(--on-dark-primary)}.nav.scrolled .nav__links a{color:var(--text-muted)}.nav.scrolled .nav__links a:hover{color:var(--charcoal)}
+.nav__cta{font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--charcoal);background:var(--on-dark-primary);padding:.6rem 1.6rem;transition:all .4s var(--ease-out)}.nav__cta:hover{background:var(--bronze-on-dark)}.nav.scrolled .nav__cta{background:var(--charcoal);color:var(--on-dark-primary)}.nav.scrolled .nav__cta:hover{background:var(--bronze)}
+.nav__toggle{display:none;width:30px;height:22px;position:relative}.nav__toggle span{display:block;width:100%;height:1.5px;background:var(--on-dark-primary);position:absolute;left:0;transition:all .3s}.nav.scrolled .nav__toggle span{background:var(--charcoal)}.nav__toggle span:nth-child(1){top:2px}.nav__toggle span:nth-child(2){top:50%;transform:translateY(-50%)}.nav__toggle span:nth-child(3){bottom:2px}
+
+/* ===== HERO ===== */
+.hero{position:relative;height:100vh;min-height:650px;display:flex;align-items:flex-end;overflow:hidden}
+.hero__media{position:absolute;inset:0}.hero__media img{width:100%;height:100%;object-fit:cover;animation:heroZoom 20s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1.03)}to{transform:scale(1.1)}}
+.hero__overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,27,24,.12) 0%,rgba(28,27,24,.25) 35%,rgba(28,27,24,.72) 100%)}
+/* Subtle mandala watermark */
+.hero__mandala{position:absolute;top:50%;right:8%;transform:translate(0,-50%);width:clamp(200px,30vw,450px);height:clamp(200px,30vw,450px);opacity:.04;animation:spinSlow 60s linear infinite}
+.hero__content{position:relative;z-index:2;width:100%;padding-bottom:clamp(4rem,8vh,7rem)}
+.hero__inner{max-width:1520px;margin:0 auto;padding:0 clamp(1.5rem,4vw,4rem)}
+.hero__eyebrow{display:flex;align-items:center;gap:1.25rem;margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s var(--ease-out) .3s forwards}
+.hero__eyebrow::before{content:'';width:40px;height:1px;background:var(--on-dark-accent)}
+.hero__eyebrow span{font-family:var(--sans);font-size:.7rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--on-dark-accent)}
+/* Hero title: clamp 2.8-5.5rem = 44-88px → serif */
+.hero__title{font-family:var(--serif);font-size:clamp(2.8rem,7vw,5.5rem);font-weight:400;font-style:italic;line-height:1;color:var(--on-dark-primary);max-width:750px;margin-bottom:1.5rem;opacity:0;animation:fadeUp 1s var(--ease-out) .5s forwards}
+/* Hero sub: 1rem = 16px → sans */
+.hero__sub{font-family:var(--sans);font-size:1rem;font-weight:300;color:var(--on-dark-secondary);max-width:460px;line-height:1.75;margin-bottom:1.25rem;opacity:0;animation:fadeUp .8s var(--ease-out) .7s forwards}
+/* Hero quote: 1rem = 16px → sans */
+.hero__quote{font-family:var(--sans);font-style:italic;font-size:1rem;font-weight:300;color:var(--on-dark-accent);margin-bottom:2.5rem;opacity:0;animation:fadeUp .8s var(--ease-out) .85s forwards}
+.hero__actions{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .8s var(--ease-out) 1s forwards}
+.hero__cta-a{font-family:var(--sans);font-size:.72rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--charcoal);background:var(--on-dark-primary);padding:1.1rem 2.8rem;transition:all .4s var(--ease-out)}.hero__cta-a:hover{background:var(--bronze-on-dark);transform:translateY(-2px)}
+.hero__cta-b{font-family:var(--sans);font-size:.72rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--on-dark-secondary);padding:1.1rem 2.8rem;border:1px solid var(--on-dark-muted);transition:all .4s var(--ease-out)}.hero__cta-b:hover{background:rgba(255,255,255,.07);border-color:var(--on-dark-primary);color:var(--on-dark-primary)}
+.hero__scroll{position:absolute;bottom:2rem;right:clamp(1.5rem,4vw,4rem);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.6rem;opacity:0;animation:fadeUp .8s var(--ease-out) 1.4s forwards}
+.hero__scroll span{writing-mode:vertical-rl;font-family:var(--sans);font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--on-dark-muted)}
+.hero__scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--on-dark-muted),transparent);animation:pulse 2.5s ease infinite}@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* ===== ABOUT ===== */
+.about{padding:clamp(6rem,12vh,11rem) 0;background:var(--ivory);position:relative;overflow:hidden}
+.about__pattern{position:absolute;top:0;right:0;width:300px;height:300px;opacity:.02;transform:translate(30%,-30%)}
+.about__grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(3rem,6vw,7rem);align-items:center}
+.about__visual{position:relative}
+.about__img{width:100%;height:clamp(400px,52vh,650px);object-fit:cover}
+.about__img-sm{position:absolute;bottom:-30px;right:-30px;width:180px;height:240px;object-fit:cover;border:6px solid var(--ivory);box-shadow:0 16px 48px rgba(28,27,24,.08)}
+/* Quote: 1.25rem = 20px → serif OK at this threshold */
+.about__quote{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--bronze);line-height:1.5;margin:1.5rem 0 2rem;padding-left:1.5rem;border-left:2px solid var(--saffron)}
+.about__text{margin-top:.75rem}.about__text p{margin-bottom:1.15rem}
+
+/* ===== OFFERINGS ===== */
+.offerings{padding:clamp(6rem,12vh,11rem) 0;background:var(--charcoal);position:relative}
+.offerings__ornament{position:absolute;top:3rem;left:50%;transform:translateX(-50%);opacity:.03;width:200px;height:200px}
+.offerings__header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:clamp(2.5rem,5vw,4rem);flex-wrap:wrap;gap:2rem}
+.offerings__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.offer{position:relative;overflow:hidden;height:clamp(380px,48vh,560px);cursor:pointer;display:block}
+.offer__img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease-out)}.offer:hover .offer__img{transform:scale(1.06)}
+.offer__overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(28,27,24,.88) 100%);padding:2rem;display:flex;flex-direction:column;justify-content:flex-end;transition:background .5s}.offer:hover .offer__overlay{background:linear-gradient(180deg,rgba(28,27,24,.05) 0%,rgba(28,27,24,.92) 100%)}
+/* Offer hours: .65rem → sans */
+.offer__hours{font-family:var(--sans);font-size:.65rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--on-dark-accent);margin-bottom:.4rem}
+/* Offer name: clamp 1.3-1.8rem = 20.8-28.8px → serif OK */
+.offer__name{font-family:var(--serif);font-size:clamp(1.3rem,2vw,1.8rem);font-weight:400;color:var(--on-dark-primary);line-height:1.2;margin-bottom:.4rem}
+.offer__detail{font-family:var(--sans);font-size:.82rem;color:var(--on-dark-muted);margin-bottom:1.25rem}
+.offer__cta{font-family:var(--sans);font-size:.65rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--on-dark-primary);display:inline-flex;align-items:center;gap:.75rem;transform:translateY(12px);opacity:0;transition:all .5s var(--ease-out)}.offer:hover .offer__cta{transform:translateY(0);opacity:1}
+.offer__cta-line{width:0;height:1px;background:var(--on-dark-primary);transition:width .5s var(--ease-out) .1s}.offer:hover .offer__cta-line{width:28px}
+
+/* ===== WHY ===== */
+.why{padding:clamp(6rem,12vh,11rem) 0;background:var(--warm);position:relative}
+.why__header{text-align:center;margin-bottom:1.5rem}
+.why__desc{max-width:680px;margin:0 auto clamp(3rem,6vw,5rem);text-align:center;color:var(--text-secondary);font-size:1.05rem;line-height:1.85}
+.why__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(2rem,4vw,3.5rem)}
+.why__card{text-align:center;padding:clamp(1.5rem,3vw,2.5rem) clamp(1rem,2vw,2rem);transition:transform .5s var(--ease-out)}.why__card:hover{transform:translateY(-6px)}
+.why__icon{width:56px;height:56px;margin:0 auto 1.25rem;border:1px solid var(--bronze-dec);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .5s var(--ease-out)}.why__card:hover .why__icon{background:var(--bronze);border-color:var(--bronze)}
+.why__icon svg{width:20px;height:20px;stroke:var(--bronze);fill:none;stroke-width:1.2;transition:stroke .5s}.why__card:hover .why__icon svg{stroke:var(--ivory)}
+/* Card title: 1.05rem = 16.8px → sans */
+.why__card-title{font-family:var(--sans);font-size:1.05rem;font-weight:500;color:var(--text-primary);margin-bottom:.5rem}
+.why__card .body-sm{max-width:270px;margin:0 auto}
+.why__badges{display:flex;justify-content:center;align-items:center;gap:clamp(2.5rem,5vw,5rem);margin-top:clamp(3.5rem,6vw,6rem);padding-top:clamp(3rem,5vw,4rem);border-top:1px solid var(--border-light)}
+.badge{text-align:center}
+/* Badge: .9rem = 14.4px → sans */
+.badge__circle{width:72px;height:72px;margin:0 auto .5rem;border:1px solid var(--bronze-dec);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:.8rem;font-weight:600;color:var(--bronze);letter-spacing:.02em;line-height:1.3}
+.badge__label{font-family:var(--sans);font-size:.62rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted)}
+
+/* ===== JOURNEY ===== */
+.journey{padding:clamp(6rem,12vh,11rem) 0;background:var(--ivory)}
+.journey__grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(3rem,6vw,7rem);align-items:center}
+.journey__img{width:100%;height:clamp(380px,50vh,600px);object-fit:cover}
+.journey__text{margin-top:1.5rem}.journey__text p{margin-bottom:1.15rem}
+.journey__highlight{padding:1.5rem 2rem;margin:2rem 0;background:var(--saffron-soft);border-left:2px solid var(--saffron);font-family:var(--sans);font-style:italic;font-size:1rem;color:var(--bronze);line-height:1.65}
+
+/* ===== SCHEDULE ===== */
+.schedule{padding:clamp(6rem,12vh,11rem) 0;background:var(--charcoal)}
+.schedule__header{text-align:center;margin-bottom:1rem}
+.schedule__note{text-align:center;font-family:var(--sans);font-size:.88rem;font-style:italic;color:var(--on-dark-muted);margin-bottom:clamp(2.5rem,5vw,4rem)}
+.schedule__list{max-width:640px;margin:0 auto}
+.schedule__row{display:grid;grid-template-columns:145px 1fr;gap:1.5rem;padding:.95rem 0;border-bottom:1px solid var(--border-dark);align-items:center;transition:background .3s}.schedule__row:hover{background:rgba(255,255,255,.02)}
+/* Schedule time: 1rem = 16px → sans */
+.schedule__time{font-family:var(--sans);font-size:.95rem;font-weight:500;color:var(--on-dark-primary);letter-spacing:.02em}
+.schedule__desc{font-family:var(--sans);font-size:.88rem;color:var(--on-dark-muted)}.schedule__desc--em{color:var(--on-dark-secondary);font-weight:500}
+
+/* ===== HIGHLIGHTS ===== */
+.highlights{padding:clamp(6rem,12vh,11rem) 0;background:var(--warm)}
+.highlights__split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3.5rem,7vw,7rem)}
+.hl-list{list-style:none;display:flex;flex-direction:column;gap:.8rem;margin-top:2rem}
+.hl-list li{display:flex;align-items:flex-start;gap:.85rem;font-family:var(--sans);font-size:.95rem;color:var(--text-secondary);line-height:1.6}
+.hl-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--saffron);margin-top:.55rem;opacity:.7}
+.modules{margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.mod{padding:1.75rem;border:1px solid var(--border-light);transition:all .4s var(--ease-out)}.mod:hover{border-color:var(--saffron);background:var(--saffron-soft)}
+.mod__hrs{font-family:var(--sans);font-size:.62rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--bronze);margin-bottom:.4rem}
+/* Mod title: 1.05rem = 16.8px → sans */
+.mod__title{font-family:var(--sans);font-size:1.05rem;font-weight:500;color:var(--text-primary);margin-bottom:.3rem}
+.mod__desc{font-family:var(--sans);font-size:.82rem;color:var(--text-muted)}
+
+/* ===== ACTIVITIES ===== */
+.activities{padding:clamp(6rem,12vh,11rem) 0;background:var(--ivory)}
+.activities__header{text-align:center;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.activities__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.act{position:relative;overflow:hidden;height:300px;border-radius:2px}
+.act img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out),filter .8s}.act:hover img{transform:scale(1.05);filter:brightness(1.05)}
+/* Act label: 1rem = 16px → sans */
+.act__label{position:absolute;bottom:0;left:0;right:0;padding:1.25rem;background:linear-gradient(transparent,rgba(28,27,24,.82));font-family:var(--sans);font-size:.95rem;font-weight:400;color:var(--on-dark-primary)}
+
+/* ===== PRICING ===== */
+.pricing{padding:clamp(6rem,12vh,11rem) 0;background:var(--warm)}
+.pricing__header{text-align:center;margin-bottom:clamp(3rem,6vw,5rem)}
+.pricing__cols{display:grid;grid-template-columns:1fr 1fr;gap:2px;max-width:920px;margin:0 auto}
+.pricing__course{background:var(--charcoal);padding:clamp(2.5rem,4vw,3.5rem);display:flex;flex-direction:column}
+/* Price: clamp 2.8-4rem = 44-64px → serif OK */
+.pricing__fee{font-family:var(--serif);font-size:clamp(2.8rem,5vw,4rem);color:var(--on-dark-primary);margin:.75rem 0 .25rem}
+.pricing__fee-note{font-family:var(--sans);font-size:.85rem;color:var(--on-dark-muted);margin-bottom:1.5rem}
+.pricing__cert{font-family:var(--sans);font-size:.9rem;color:var(--on-dark-secondary);margin-bottom:2rem;line-height:1.7}
+.pricing__dates-label{font-family:var(--sans);font-size:.62rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--on-dark-accent);margin-bottom:.75rem}
+.pricing__date{display:flex;justify-content:space-between;align-items:center;padding:.85rem 0;border-bottom:1px solid var(--border-dark);font-family:var(--sans);font-size:.9rem;color:var(--on-dark-secondary)}
+.pricing__date-status{font-family:var(--sans);font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--on-dark-status)}
+.pricing__apply{display:block;text-align:center;margin-top:2rem;font-family:var(--sans);font-size:.72rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--charcoal);background:var(--on-dark-primary);padding:1.1rem 2rem;transition:all .5s var(--ease-out)}.pricing__apply:hover{background:var(--on-dark-accent);transform:translateY(-2px)}
+.pricing__rooms{background:var(--ivory);padding:clamp(2.5rem,4vw,3.5rem)}
+.pricing__room{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:1px solid var(--border-light)}.pricing__room:last-of-type{border-bottom:none}
+.pricing__room-name{font-family:var(--sans);font-size:.95rem;color:var(--text-primary)}
+/* Room price: 1rem → sans */
+.pricing__room-price{font-family:var(--sans);font-size:1rem;font-weight:500;color:var(--text-primary)}
+.pricing__tax{margin-top:1.25rem;font-family:var(--sans);font-size:.82rem;color:var(--text-muted);font-style:italic}
+
+/* ===== INCLUDED ===== */
+.included{padding:clamp(6rem,12vh,11rem) 0;background:var(--ivory)}
+.included__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(4rem,8vw,9rem)}
+.inc-list{list-style:none;display:flex;flex-direction:column;gap:.8rem;margin-top:1.75rem}
+.inc-list li{display:flex;align-items:flex-start;gap:.85rem;font-family:var(--sans);font-size:.95rem;color:var(--text-secondary);line-height:1.6}
+.inc-icon{flex-shrink:0;width:20px;height:20px;margin-top:2px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.inc-icon--yes{background:var(--bronze)}.inc-icon--no{background:var(--text-muted)}
+.inc-icon svg{width:11px;height:11px;stroke:var(--ivory);fill:none;stroke-width:2.5}
+.inc-badge{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.5rem;padding:.75rem 1.25rem;background:var(--charcoal);color:var(--on-dark-accent);font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials{padding:clamp(7rem,12vh,11rem) 0;background:var(--warm);text-align:center;position:relative}
+.testimonials__mark{font-family:var(--serif);font-size:5rem;color:var(--bronze-dec);opacity:.25;line-height:.5;margin-bottom:1.5rem}
+/* Testimonial text: clamp 1.4-2.2rem = 22-35px → serif OK */
+.testimonials__text{font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,3vw,2.2rem);color:var(--text-primary);max-width:600px;margin:0 auto 1.25rem;line-height:1.4}
+.testimonials__name{font-family:var(--sans);font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted)}
+.testimonials__divider{width:1px;height:50px;background:var(--border-light);margin:2.5rem auto}
+
+/* ===== FOOTER ===== */
+.footer{padding:clamp(4rem,7vw,6rem) 0 2rem;background:var(--charcoal)}
+.footer__top{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:clamp(2rem,4vw,4rem);padding-bottom:clamp(3rem,5vw,4rem);border-bottom:1px solid var(--border-dark)}
+/* Footer logo: 1.5rem = 24px → serif OK */
+.footer__logo{font-family:var(--serif);font-size:1.5rem;color:var(--on-dark-primary);margin-bottom:.75rem}
+.footer__address{font-family:var(--sans);font-size:.88rem;line-height:1.7;color:var(--on-dark-muted);max-width:260px}
+.footer__col-title{font-family:var(--sans);font-size:.62rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--on-dark-muted);margin-bottom:1rem}
+.footer__list{list-style:none;display:flex;flex-direction:column;gap:.5rem}.footer__list a{font-family:var(--sans);font-size:.88rem;color:var(--on-dark-muted);transition:color .3s}.footer__list a:hover{color:var(--on-dark-accent)}
+.footer__nl-desc{font-family:var(--sans);font-size:.88rem;color:var(--on-dark-muted);margin-bottom:.85rem}
+.footer__nl-form{display:flex}.footer__nl-input{flex:1;padding:.75rem 1rem;background:rgba(255,255,255,.05);border:1px solid var(--border-dark);border-right:none;color:var(--on-dark-primary);font-family:var(--sans);font-size:.85rem;outline:none}.footer__nl-input::placeholder{color:var(--on-dark-muted)}.footer__nl-input:focus{border-color:var(--on-dark-accent)}
+.footer__nl-btn{padding:.75rem 1.25rem;background:var(--bronze-on-dark);color:var(--charcoal);font-family:var(--sans);font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:background .3s}.footer__nl-btn:hover{background:var(--on-dark-primary)}
+.footer__nl-note{font-family:var(--sans);font-size:.72rem;color:var(--on-dark-muted);margin-top:.4rem}
+.footer__bottom{display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem;font-family:var(--sans);font-size:.78rem;color:var(--on-dark-muted);flex-wrap:wrap;gap:1rem}
+.footer__legal{display:flex;gap:1.5rem}.footer__legal a{color:var(--on-dark-muted);transition:color .3s}.footer__legal a:hover{color:var(--on-dark-accent)}
+.footer__social{display:flex;gap:.6rem}.footer__social a{width:36px;height:36px;border:1px solid var(--border-dark);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .3s}.footer__social a:hover{border-color:var(--on-dark-accent);background:rgba(176,154,122,.08)}.footer__social svg{width:14px;height:14px;fill:var(--on-dark-muted)}.footer__social a:hover svg{fill:var(--on-dark-accent)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){.about__grid,.journey__grid,.highlights__split,.included__grid,.pricing__cols{grid-template-columns:1fr}.offerings__grid{grid-template-columns:1fr 1fr}.footer__top{grid-template-columns:1fr 1fr}.about__img-sm{display:none}.offerings__header{flex-direction:column;align-items:flex-start}.about__pattern,.hero__mandala,.offerings__ornament{display:none}}
+@media(max-width:768px){.nav__links{display:none}.nav__toggle{display:block}.hero{min-height:85vh}.offerings__grid{grid-template-columns:1fr}.offer{height:360px}.offer__cta{opacity:1;transform:translateY(0)}.offer__cta-line{width:28px}.why__grid{grid-template-columns:1fr;gap:1rem}.why__badges{flex-wrap:wrap;gap:1.5rem}.activities__grid{grid-template-columns:1fr 1fr}.modules{grid-template-columns:1fr}.schedule__row{grid-template-columns:120px 1fr;gap:1rem}.footer__top{grid-template-columns:1fr}.footer__bottom{flex-direction:column;text-align:center}.hero__scroll{display:none}}
+@media(max-width:480px){.activities__grid{grid-template-columns:1fr}.hero__actions{flex-direction:column}.hero__cta-a,.hero__cta-b{width:100%;text-align:center;justify-content:center}}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- Reusable Mandala SVG -->
+<svg style="display:none">
+  <symbol id="mandala" viewBox="0 0 200 200">
+    <g stroke="currentColor" fill="none" stroke-width=".5" opacity=".6">
+      <circle cx="100" cy="100" r="95"/><circle cx="100" cy="100" r="75"/><circle cx="100" cy="100" r="55"/><circle cx="100" cy="100" r="35"/>
+      <path d="M100 5v190M5 100h190M29 29l142 142M171 29L29 171"/>
+      <path d="M100 5Q130 50 100 100Q70 50 100 5Z" transform="rotate(0 100 100)"/><path d="M100 5Q130 50 100 100Q70 50 100 5Z" transform="rotate(45 100 100)"/><path d="M100 5Q130 50 100 100Q70 50 100 5Z" transform="rotate(90 100 100)"/><path d="M100 5Q130 50 100 100Q70 50 100 5Z" transform="rotate(135 100 100)"/><path d="M100 5Q130 50 100 100Q70 50 100 5Z" transform="rotate(180 100 100)"/><path d="M100 5Q130 50 100 100Q70 50 100 5Z" transform="rotate(225 100 100)"/><path d="M100 5Q130 50 100 100Q70 50 100 5Z" transform="rotate(270 100 100)"/><path d="M100 5Q130 50 100 100Q70 50 100 5Z" transform="rotate(315 100 100)"/>
+    </g>
+  </symbol>
+  <symbol id="lotus" viewBox="0 0 24 16">
+    <path d="M12 14c-2-3-6-7-6-10C6 1.5 8.7 0 12 0s6 1.5 6 4c0 3-4 7-6 10z" fill="currentColor" opacity=".3"/>
+    <path d="M12 14c-1.5-2.5-4-5.5-4-8 0-2 1.8-3.5 4-3.5s4 1.5 4 3.5c0 2.5-2.5 5.5-4 8z" fill="currentColor" opacity=".4"/>
+    <path d="M12 14c-1-2-2.5-4-2.5-6 0-1.5 1.1-2.5 2.5-2.5s2.5 1 2.5 2.5c0 2-1.5 4-2.5 6z" fill="currentColor" opacity=".5"/>
+  </symbol>
+</svg>
+
+<nav class="nav" aria-label="Main navigation"><div class="nav__inner"><a href="#" class="nav__logo">Sohum Yoga</a><ul class="nav__links"><li><a href="#about">About</a></li><li><a href="#offerings">Training</a></li><li><a href="#schedule">Schedule</a></li><li><a href="#pricing">Investment</a></li><li><a href="#contact">Contact</a></li></ul><a href="#pricing" class="nav__cta">Apply Now</a><button class="nav__toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></div></nav>
+
+<header class="hero">
+  <div class="hero__media"><img src="https://images.unsplash.com/photo-1545389336-cf090694435e?w=1800&q=85" alt="Early morning yoga in Goa"><div class="hero__overlay"></div></div>
+  <svg class="hero__mandala" aria-hidden="true"><use href="#mandala" style="color:white"/></svg>
+  <div class="hero__content"><div class="hero__inner">
+    <div class="hero__eyebrow"><span>Goa, India</span></div>
+    <h1 class="hero__title">200HR YTTC in Goa, India</h1>
+    <p class="hero__sub">21 days. Hatha meets Somatics. Small batches of 14. Yoga Alliance accredited. Running monthly, November through March.</p>
+    <p class="hero__quote">"The only truth is your breath." &mdash; Sohum</p>
+    <div class="hero__actions">
+      <a href="#pricing" class="hero__cta-a">Apply Now</a>
+      <a href="#journey" class="hero__cta-b">Book a Class</a>
+    </div>
+  </div></div>
+  <div class="hero__scroll" aria-hidden="true"><span>Scroll</span><div class="hero__scroll-line"></div></div>
+</header>
+
+<div class="saffron-strip"></div>
+
+<main id="main">
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <svg class="about__pattern" aria-hidden="true"><use href="#mandala" style="color:var(--bronze-dec)"/></svg>
+  <div class="wrap"><div class="about__grid">
+    <div class="about__visual reveal img-reveal">
+      <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=900&q=80" alt="Students practising at Sohum" class="about__img" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&q=80" alt="Meditation on the beach" class="about__img-sm" loading="lazy">
+    </div>
+    <div class="about__content">
+      <div class="reveal"><span class="eyebrow">About Us</span><h2 class="display" style="margin-top:1.25rem">We Started With a Simple Question</h2></div>
+      <blockquote class="about__quote reveal reveal-d1">Our school honors a slow and conscious living.</blockquote>
+      <div class="about__text body-text reveal reveal-d2">
+        <p>What if a yoga training actually changed how you live, not just how you teach?</p>
+        <p>We are Sohum Yoga. A teacher training school and retreat space in North Goa. Our co-founders share a deep love for the grounding structure of Hatha and the openness that comes through Somatic movement. Both felt that most trainings leaned too far one way. Too rigid, or too vague. So they built something in between.</p>
+        <p>The curriculum comes from their own practice, their own teachers, and honestly, their own mistakes. Years of study in India and the West, distilled down to what actually matters when you're standing in front of a room full of people who trust you.</p>
+        <p>This is our invitation: build your foundation first. Then go find your own way.</p>
+      </div>
+      <div class="reveal reveal-d3" style="margin-top:2rem">
+        <a href="#offerings" class="btn-primary"><span>Become a Yoga Teacher</span></a>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<div class="saffron-strip"></div>
+
+<!-- OFFERINGS -->
+<section class="offerings" id="offerings">
+  <svg class="offerings__ornament" aria-hidden="true"><use href="#mandala" style="color:white"/></svg>
+  <div class="wrap--wide">
+    <div class="offerings__header reveal"><div><span class="eyebrow eyebrow--on-dark">Our Offerings</span><h2 class="display display--on-dark" style="margin-top:1rem">Three Paths. One Place.</h2></div></div>
+    <div class="offerings__grid reveal">
+      <a href="#pricing" class="offer"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=700&q=80" alt="Yoga asana practice" class="offer__img"><div class="offer__overlay"><span class="offer__hours">200 Hours / 21 Days</span><h3 class="offer__name">Somatics Yoga Teacher Training</h3><p class="offer__detail">Monthly Batches from Nov-Mar 2026 / Goa</p><span class="offer__cta"><span class="offer__cta-line"></span> Register Now</span></div></a>
+      <a href="#" class="offer"><img src="https://images.unsplash.com/photo-1600618528240-fb9fc964b853?w=700&q=80" alt="Thai massage training" class="offer__img"><div class="offer__overlay"><span class="offer__hours">50 Hours</span><h3 class="offer__name">Thai Massage & Bodywork</h3><p class="offer__detail">Monthly Batches from Nov-Mar 2026 / Goa</p><span class="offer__cta"><span class="offer__cta-line"></span> Register Now</span></div></a>
+      <a href="#" class="offer"><img src="https://images.unsplash.com/photo-1591291621164-2c6367723315?w=700&q=80" alt="Sound healing" class="offer__img"><div class="offer__overlay"><span class="offer__hours">25 Hours</span><h3 class="offer__name">Sound Healing Training</h3><p class="offer__detail">Monthly Batches from Nov-Mar 2026 / Goa</p><span class="offer__cta"><span class="offer__cta-line"></span> Register Now</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why"><div class="wrap">
+  <div class="section-ornament reveal">
+    <span class="eyebrow">Why Sohum</span>
+    <h2 class="display" style="margin-top:1.25rem">Not Just Another TTC</h2>
+    <div class="dot-line"><span></span><span></span><span></span></div>
+  </div>
+  <p class="why__desc reveal">We weave classical Hatha with Somatic and Intuitive movement. The result is a practice that feels both grounding and freeing. Not one or the other. Both.</p>
+  <div class="why__grid">
+    <div class="why__card reveal"><div class="why__icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3 class="why__card-title">Yoga Alliance Certified</h3><p class="body-sm">RYS 200 and 300 registered. Your certification is recognised internationally. Teach anywhere.</p></div>
+    <div class="why__card reveal reveal-d1"><div class="why__icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3 class="why__card-title">Built From Experience</h3><p class="body-sm">Asana, pranayama, meditation, philosophy, anatomy, and teaching methodology. Four modules, 200 hours, nothing filler.</p></div>
+    <div class="why__card reveal reveal-d2"><div class="why__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div><h3 class="why__card-title">It Stays With You</h3><p class="body-sm">This isn't 21 days of content dumped on your lap. You'll leave with something that changes your mornings, your posture, your patience.</p></div>
+  </div>
+  <div class="why__badges reveal">
+    <div class="badge"><div class="badge__circle">RYS<br>300</div><span class="badge__label">Registered</span></div>
+    <div class="badge"><div class="badge__circle" style="font-size:.55rem;line-height:1.4">YOGA<br>ALLIANCE</div><span class="badge__label">Accredited</span></div>
+    <div class="badge"><div class="badge__circle">RYS<br>200</div><span class="badge__label">Registered</span></div>
+  </div>
+</div></section>
+
+<!-- JOURNEY -->
+<section class="journey" id="journey"><div class="wrap"><div class="journey__grid">
+  <div>
+    <div class="reveal"><span class="eyebrow">The Experience</span><h2 class="display" style="margin-top:1.25rem">21 Days, Not a Bootcamp</h2></div>
+    <div class="journey__text body-text reveal reveal-d1">
+      <p>You'll start each morning with classical Hatha foundations, then move into the Somatic work that makes this training different. Pranayama, meditation, mudras. Afternoons are anatomy, philosophy, and hands-on teaching practice.</p>
+      <p>There's space built into every day. Time to journal. Time to sit with what you're learning. Time to walk to the beach and just think. We designed it that way on purpose.</p>
+    </div>
+    <div class="journey__highlight reveal reveal-d2">This is not your typical Yoga Teacher Training. It's designed so learning feels natural rather than overwhelming. It will become the normal to your everyday routine.</div>
+    <div class="reveal reveal-d3"><a href="#" class="btn-primary"><span>Book a Free Discovery Call</span></a></div>
+  </div>
+  <div class="reveal img-reveal"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=80" alt="Sunset on the Goa coast" class="journey__img" loading="lazy"></div>
+</div></div></section>
+
+<!-- SCHEDULE -->
+<section class="schedule" id="schedule"><div class="wrap">
+  <div class="schedule__header reveal">
+    <span class="eyebrow eyebrow--on-dark">Daily Flow</span>
+    <h2 class="display display--on-dark" style="margin-top:1.25rem">A Day at Sohum</h2>
+  </div>
+  <p class="schedule__note reveal">18 active learning days + 2 rest days + 3 half days for beach time. Times may shift.</p>
+  <div class="schedule__list">
+    <div class="schedule__row reveal"><span class="schedule__time">7:00 - 9:00</span><span class="schedule__desc schedule__desc--em">Shatkarma & Pranayama & Asana Practice</span></div>
+    <div class="schedule__row reveal"><span class="schedule__time">9:00 - 10:30</span><span class="schedule__desc">Journaling & Breakfast</span></div>
+    <div class="schedule__row reveal"><span class="schedule__time">10:30 - 12:00</span><span class="schedule__desc schedule__desc--em">Yoga Philosophy</span></div>
+    <div class="schedule__row reveal"><span class="schedule__time">12:00 - 12:30</span><span class="schedule__desc">Tea & Juice Break</span></div>
+    <div class="schedule__row reveal"><span class="schedule__time">12:30 - 2:00</span><span class="schedule__desc schedule__desc--em">Alignment Class</span></div>
+    <div class="schedule__row reveal"><span class="schedule__time">2:00 - 4:00</span><span class="schedule__desc">Lunch Break</span></div>
+    <div class="schedule__row reveal"><span class="schedule__time">4:00 - 5:30</span><span class="schedule__desc schedule__desc--em">Yoga Anatomy / Workshop</span></div>
+    <div class="schedule__row reveal"><span class="schedule__time">5:30 - 6:00</span><span class="schedule__desc">Turmeric Latte</span></div>
+    <div class="schedule__row reveal"><span class="schedule__time">6:00 - 7:00</span><span class="schedule__desc schedule__desc--em">Evening Asana / Workshop / Kirtan</span></div>
+    <div class="schedule__row reveal"><span class="schedule__time">7:00 - 8:00</span><span class="schedule__desc">Dinner</span></div>
+    <div class="schedule__row reveal" style="border-bottom:none"><span class="schedule__time">8:00 - 8:30</span><span class="schedule__desc">Meditation / Yoga Nidra</span></div>
+  </div>
+</div></section>
+
+<div class="saffron-strip"></div>
+
+<!-- HIGHLIGHTS & MODULES -->
+<section class="highlights" id="highlights"><div class="wrap"><div class="highlights__split">
+  <div>
+    <div class="reveal"><span class="eyebrow">What You'll Walk Away With</span><h2 class="display" style="margin-top:1.25rem">Training Highlights</h2></div>
+    <ul class="hl-list stagger-list reveal">
+      <li><span class="hl-dot"></span>Regular practice teaching from week one, not just theory</li>
+      <li><span class="hl-dot"></span>Asana, alignment, and hands-on adjustment skills</li>
+      <li><span class="hl-dot"></span>Sequencing that actually works: themes, peak poses, flow</li>
+      <li><span class="hl-dot"></span>1:1 mentoring. Your questions, your pace, your path</li>
+      <li><span class="hl-dot"></span>Ethics and how to bring traditional yoga into a modern room</li>
+      <li><span class="hl-dot"></span>Guest workshops: Yin Yoga, sound healing, and others</li>
+      <li><span class="hl-dot"></span>Shared meals, real conversations, a community that lasts</li>
+      <li><span class="hl-dot"></span>A manual and learning tools you'll keep using after you leave</li>
+      <li><span class="hl-dot"></span>The confidence to stand in front of a class and actually teach</li>
+    </ul>
+  </div>
+  <div>
+    <div class="reveal"><span class="eyebrow">Curriculum</span><h2 class="display" style="margin-top:1.25rem">Four Modules</h2></div>
+    <div class="modules reveal reveal-d1">
+      <div class="mod"><div class="mod__hrs">75 Hours</div><h3 class="mod__title">Techniques, Practice & Training</h3><p class="mod__desc">Asana, Pranayama, Subtle Body, Meditation</p></div>
+      <div class="mod"><div class="mod__hrs">30 Hours</div><h3 class="mod__title">Anatomy & Physiology</h3><p class="mod__desc">Anatomy, Physiology, Biomechanics</p></div>
+      <div class="mod"><div class="mod__hrs">50 Hours</div><h3 class="mod__title">Teaching Essentials</h3><p class="mod__desc">Methodology, Professional Development, Practicum</p></div>
+      <div class="mod"><div class="mod__hrs">30 Hours</div><h3 class="mod__title">Yoga Humanities</h3><p class="mod__desc">History, Philosophy, Ethics</p></div>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- ACTIVITIES -->
+<section class="activities" id="activities"><div class="wrap">
+  <div class="activities__header reveal">
+    <div class="lotus-line"><svg><use href="#lotus" style="color:var(--bronze-dec)"/></svg></div>
+    <span class="eyebrow">Beyond the Mat</span>
+    <h2 class="display" style="margin-top:1.25rem">Woven Into the Training</h2>
+  </div>
+  <div class="activities__grid">
+    <div class="act reveal img-reveal"><img src="https://images.unsplash.com/photo-1545389336-cf090694435e?w=600&q=80" alt="Sound healing" loading="lazy"><div class="act__label">Sound Healing Session</div></div>
+    <div class="act reveal reveal-d1 img-reveal"><img src="https://images.unsplash.com/photo-1600618528240-fb9fc964b853?w=600&q=80" alt="Kirtan" loading="lazy"><div class="act__label">Kirtan & Vocal Activation</div></div>
+    <div class="act reveal reveal-d2 img-reveal"><img src="https://images.unsplash.com/photo-1524863479829-916d8e77f67b?w=600&q=80" alt="Ayurveda" loading="lazy"><div class="act__label">Introduction to Ayurveda</div></div>
+    <div class="act reveal img-reveal"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80" alt="Business of yoga" loading="lazy"><div class="act__label">Business of Yoga & Retreats</div></div>
+    <div class="act reveal reveal-d1 img-reveal"><img src="https://images.unsplash.com/photo-1540539234-c14a20fb7c7b?w=600&q=80" alt="Bodywork" loading="lazy"><div class="act__label">Self Exploration & Bodywork</div></div>
+    <div class="act reveal reveal-d2 img-reveal"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&q=80" alt="Nature excursion" loading="lazy"><div class="act__label">Sauna, Ice Bath & Nature Excursion</div></div>
+  </div>
+</div></section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing"><div class="wrap">
+  <div class="pricing__header reveal">
+    <span class="eyebrow">Investment</span>
+    <h2 class="display" style="margin-top:1.25rem">Straightforward Pricing</h2>
+  </div>
+  <div class="pricing__cols">
+    <div class="pricing__course reveal">
+      <span class="eyebrow eyebrow--on-dark">Course Fee</span>
+      <div class="pricing__fee">&euro;1,000</div>
+      <p class="pricing__fee-note">&#x20B9;1,00,000 &middot; Accommodation separate &middot; 18% GST applies</p>
+      <p class="pricing__cert">Covers all teaching, materials, meals (Mon-Sat), certification, and activities listed above.</p>
+      <div style="margin-top:auto">
+        <span class="pricing__dates-label">Upcoming Batches</span>
+        <div class="pricing__date"><span>02 Nov - 22 Nov 2026</span><span class="pricing__date-status">14 spaces</span></div>
+        <div class="pricing__date" style="border-bottom:none"><span>30 Nov - 20 Dec 2026</span><span class="pricing__date-status">14 spaces</span></div>
+      </div>
+      <a href="#" class="pricing__apply">Apply Here</a>
+    </div>
+    <div class="pricing__rooms reveal reveal-d1">
+      <span class="eyebrow">Accommodation</span>
+      <h3 class="heading-lg" style="margin-top:.75rem;margin-bottom:1.5rem">Pick What Suits You</h3>
+      <div class="pricing__room"><span class="pricing__room-name">Female Dorm</span><span class="pricing__room-price">16,800 Rs | &euro;170</span></div>
+      <div class="pricing__room"><span class="pricing__room-name">Male Dorm</span><span class="pricing__room-price">16,800 Rs | &euro;170</span></div>
+      <div class="pricing__room"><span class="pricing__room-name">Twin Shared Room</span><span class="pricing__room-price">29,400 Rs | &euro;300</span></div>
+      <div class="pricing__room"><span class="pricing__room-name">Private Room</span><span class="pricing__room-price">52,000 Rs | &euro;550</span></div>
+      <p class="pricing__tax">Prices are for the full 21 days. 18% GST on top.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- INCLUDED -->
+<section class="included"><div class="wrap"><div class="included__grid">
+  <div>
+    <div class="reveal"><span class="eyebrow">What's Included</span><h2 class="display" style="margin-top:1.25rem">You Show Up. We Handle the Rest.</h2></div>
+    <ul class="inc-list stagger-list reveal">
+      <li><span class="inc-icon inc-icon--yes"><svg viewBox="0 0 16 16"><polyline points="3 8 7 12 13 4"/></svg></span>21 days of Yoga Teacher Training</li>
+      <li><span class="inc-icon inc-icon--yes"><svg viewBox="0 0 16 16"><polyline points="3 8 7 12 13 4"/></svg></span>WhatsApp group with your fellow students</li>
+      <li><span class="inc-icon inc-icon--yes"><svg viewBox="0 0 16 16"><polyline points="3 8 7 12 13 4"/></svg></span>Breakfast, fresh juice, lunch, afternoon chai, and dinner daily</li>
+      <li><span class="inc-icon inc-icon--yes"><svg viewBox="0 0 16 16"><polyline points="3 8 7 12 13 4"/></svg></span>Your own manual, journal, mala, Sohum t-shirt and bag</li>
+      <li><span class="inc-icon inc-icon--yes"><svg viewBox="0 0 16 16"><polyline points="3 8 7 12 13 4"/></svg></span>Weekly excursions and workshops</li>
+      <li><span class="inc-icon inc-icon--yes"><svg viewBox="0 0 16 16"><polyline points="3 8 7 12 13 4"/></svg></span>Final exam + Yoga Alliance certification</li>
+      <li><span class="inc-icon inc-icon--yes"><svg viewBox="0 0 16 16"><polyline points="3 8 7 12 13 4"/></svg></span>Welcome coconut on arrival</li>
+      <li><span class="inc-icon inc-icon--yes"><svg viewBox="0 0 16 16"><polyline points="3 8 7 12 13 4"/></svg></span>Alumni community and post-graduation mentorship</li>
+    </ul>
+    <div class="inc-badge reveal reveal-d2">Max 14 people per batch</div>
+  </div>
+  <div>
+    <div class="reveal"><span class="eyebrow">What's Not Included</span><h2 class="display" style="margin-top:1.25rem">On You</h2></div>
+    <ul class="inc-list stagger-list reveal">
+      <li><span class="inc-icon inc-icon--no"><svg viewBox="0 0 16 16"><line x1="4" y1="4" x2="12" y2="12"/><line x1="12" y1="4" x2="4" y2="12"/></svg></span>International flights</li>
+      <li><span class="inc-icon inc-icon--no"><svg viewBox="0 0 16 16"><line x1="4" y1="4" x2="12" y2="12"/><line x1="12" y1="4" x2="4" y2="12"/></svg></span>Airport transfers</li>
+      <li><span class="inc-icon inc-icon--no"><svg viewBox="0 0 16 16"><line x1="4" y1="4" x2="12" y2="12"/><line x1="12" y1="4" x2="4" y2="12"/></svg></span>Travel insurance</li>
+      <li><span class="inc-icon inc-icon--no"><svg viewBox="0 0 16 16"><line x1="4" y1="4" x2="12" y2="12"/><line x1="12" y1="4" x2="4" y2="12"/></svg></span>Food on Sundays, arrival day, and departure day</li>
+    </ul>
+  </div>
+</div></div></section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="wrap--narrow">
+    <div class="reveal">
+      <svg width="48" height="48" class="mandala-divider" aria-hidden="true"><use href="#mandala" style="color:var(--bronze-dec)"/></svg>
+    </div>
+    <div class="reveal" style="margin-top:2rem">
+      <div class="testimonials__mark" aria-hidden="true">&ldquo;</div>
+      <blockquote class="testimonials__text">I'm happy I chose this 200-hour YTTC. I learned so much and felt deeply supported by truly great teachers.</blockquote>
+      <p class="testimonials__name">Dawn</p>
+    </div>
+    <div class="testimonials__divider"></div>
+    <div class="reveal">
+      <blockquote class="testimonials__text">Could my experience have been better? It's hard to imagine.</blockquote>
+      <p class="testimonials__name">Chris, Germany</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="saffron-strip"></div>
+
+<footer class="footer" id="contact"><div class="wrap">
+  <div class="footer__top">
+    <div><div class="footer__logo">Sohum Yoga</div><p class="footer__address">Sohum, Pernem Road, Korgaon,<br>Goa 403524, India</p></div>
+    <div><h4 class="footer__col-title">Quick Links</h4><ul class="footer__list"><li><a href="#">200hr Yoga Teacher Training</a></li><li><a href="#">100hr Yoga Teacher Training</a></li><li><a href="#">50hr Thai Massage & Bodywork</a></li><li><a href="#">25hr Sound Healing Training</a></li><li><a href="#">Retreats & Events</a></li></ul></div>
+    <div><h4 class="footer__col-title">Explore</h4><ul class="footer__list"><li><a href="#">Q&A</a></li><li><a href="#">Contact</a></li><li><a href="#">Accommodation</a></li></ul></div>
+    <div><h4 class="footer__col-title">Newsletter</h4><p class="footer__nl-desc">Subscribe and get 5% off your TTC.</p><div class="footer__nl-form"><input type="email" class="footer__nl-input" placeholder="Your email" aria-label="Email for newsletter"><button class="footer__nl-btn">Join</button></div><p class="footer__nl-note">No spam. Unsubscribe anytime.</p></div>
+  </div>
+  <div class="footer__bottom">
+    <span>&copy; 2026 by Sohum Yoga</span>
+    <div class="footer__legal"><a href="#">Terms & Conditions</a><a href="#">Impressum</a><a href="#">Copyright</a></div>
+    <div class="footer__social">
+      <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.5a3 3 0 0 0-2.1-2.1C19.5 4 12 4 12 4s-7.5 0-9.4.4A3 3 0 0 0 .5 6.5 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.5 3 3 0 0 0 2.1 2.1c1.9.4 9.4.4 9.4.4s7.5 0 9.4-.4a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.5zM9.8 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg></a>
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="6" r="1"/></svg></a>
+      <a href="#" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" fill="none" stroke="currentColor" stroke-width="1.5"/><polyline points="22,6 12,13 2,6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </div>
+</div></footer>
+
+<script>
+// Nav scroll
+const nav=document.querySelector('.nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>80),{passive:true});
+
+// Intersection observer for reveals
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.img-reveal,.stagger-list,.line-reveal').forEach(el=>obs.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}});
+});
+
+// Parallax on images (subtle)
+let ticking=false;
+window.addEventListener('scroll',()=>{
+  if(!ticking){requestAnimationFrame(()=>{
+    document.querySelectorAll('.about__img,.journey__img').forEach(img=>{
+      const rect=img.getBoundingClientRect();
+      const visible=rect.top<window.innerHeight&&rect.bottom>0;
+      if(visible){const progress=(window.innerHeight-rect.top)/(window.innerHeight+rect.height);img.style.transform=`translateY(${(progress-0.5)*-30}px)`}
+    });
+    ticking=false;
+  });ticking=true}
+},{passive:true});
+
+// Mobile nav
+const toggle=document.querySelector('.nav__toggle'),links=document.querySelector('.nav__links');
+if(toggle){toggle.addEventListener('click',()=>{const o=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',!o);if(!o){links.style.cssText='display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(250,250,246,.97);padding:2rem clamp(1.5rem,4vw,4rem);gap:1.25rem;backdrop-filter:blur(16px);border-bottom:1px solid var(--border-light)';links.querySelectorAll('a').forEach(a=>a.style.color='var(--text-primary)')}else{links.style.display='none'}})}
+</script>
+</body>
+</html>
