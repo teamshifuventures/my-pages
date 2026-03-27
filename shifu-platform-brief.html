@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shifu Platform — Engineering Requirements</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FAFAF8;--fg:#1A1A18;--muted:#636360;--accent:#1A1A18;
+  --card:#FFFFFF;--border:#E8E8E4;--soft:#F2F2EE;
+  --purple:#6B5CE7;--purple-bg:#F0EEFE;--purple-muted:#9B90F0;
+  --teal:#0F8A6B;--teal-bg:#E6F5F0;--teal-muted:#5CBFA3;
+  --coral:#D85A30;--coral-bg:#FDF0EB;
+  --amber:#B8750F;--amber-bg:#FDF5E8;
+  --slide-w:1080px;
+}
+html{font-size:18px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--fg);overflow:hidden;height:100vh;width:100vw}
+.deck{position:relative;width:100%;height:100vh;overflow:hidden}
+.slide{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .5s ease,transform .5s ease;transform:translateY(20px)}
+.slide.active{opacity:1;pointer-events:auto;transform:translateY(0)}
+.slide-inner{width:min(var(--slide-w),90vw);max-height:90vh;padding:2.5rem 0;overflow-y:auto}
+.slide-inner::-webkit-scrollbar{display:none}
+.slide-num{font-family:'DM Mono',monospace;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem;font-weight:300}
+h1{font-size:2.6rem;font-weight:300;line-height:1.15;letter-spacing:-.03em;margin-bottom:1rem}
+h1 strong{font-weight:600}
+h2{font-size:1.65rem;font-weight:300;line-height:1.3;letter-spacing:-.02em;margin-bottom:.5rem}
+h2 strong{font-weight:600}
+.subtitle{font-size:1.08rem;color:var(--muted);line-height:1.6;max-width:38em;font-weight:300}
+.flow{display:flex;align-items:center;gap:0;flex-wrap:wrap;justify-content:center}
+.flow-node{padding:.7rem 1.3rem;border-radius:8px;font-size:.95rem;font-weight:500;white-space:nowrap;position:relative}
+.flow-node small{display:block;font-weight:300;font-size:.8rem;opacity:.8;margin-top:2px}
+.flow-arrow{width:36px;height:1.5px;background:var(--fg);position:relative;flex-shrink:0}
+.flow-arrow::after{content:'';position:absolute;right:-1px;top:-3.5px;border:solid var(--fg);border-width:0 1.5px 1.5px 0;padding:3.5px;transform:rotate(-45deg)}
+.flow-arrow.bi::before{content:'';position:absolute;left:-1px;top:-3.5px;border:solid var(--fg);border-width:0 1.5px 1.5px 0;padding:3.5px;transform:rotate(135deg)}
+.n-teal{background:var(--teal-bg);color:var(--teal)}
+.n-purple{background:var(--purple-bg);color:var(--purple)}
+.n-coral{background:var(--coral-bg);color:var(--coral)}
+.n-amber{background:var(--amber-bg);color:var(--amber)}
+.n-dark{background:var(--fg);color:var(--bg)}
+.cards{display:grid;gap:1.1rem;margin-top:1.8rem}
+.cards-2{grid-template-columns:1fr 1fr}
+.cards-3{grid-template-columns:1fr 1fr 1fr}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.5rem;position:relative}
+.card-label{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.7rem;font-weight:400}
+.card h3{font-size:1.05rem;font-weight:500;margin-bottom:.35rem}
+.card p{font-size:.9rem;color:var(--muted);line-height:1.55;font-weight:300}
+.card-accent{border-left:3px solid;padding-left:1.3rem}
+.card-accent.purple{border-color:var(--purple)}
+.card-accent.teal{border-color:var(--teal)}
+.card-accent.coral{border-color:var(--coral)}
+.pipeline{display:flex;flex-direction:column;gap:0;position:relative}
+.pipe-step{display:flex;align-items:flex-start;gap:1.2rem;position:relative;padding-left:2rem;padding-bottom:1.5rem}
+.pipe-step::before{content:'';position:absolute;left:.45rem;top:1.6rem;width:1.5px;height:calc(100% - .8rem);background:var(--fg);opacity:.25}
+.pipe-step:last-child::before{display:none}
+.pipe-dot{width:1rem;height:1rem;border-radius:50%;flex-shrink:0;position:absolute;left:0;top:.25rem}
+.pipe-dot.purple{background:var(--purple-bg);border:2px solid var(--purple)}
+.pipe-dot.teal{background:var(--teal-bg);border:2px solid var(--teal)}
+.pipe-dot.coral{background:var(--coral-bg);border:2px solid var(--coral)}
+.pipe-dot.amber{background:var(--amber-bg);border:2px solid var(--amber)}
+.pipe-content h4{font-size:.98rem;font-weight:500;margin-bottom:.15rem}
+.pipe-content p{font-size:.86rem;color:var(--muted);line-height:1.5;font-weight:300}
+.tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem}
+.tag{font-size:.85rem;padding:.25rem .55rem;border-radius:20px;font-weight:400;font-family:'DM Mono',monospace;letter-spacing:.02em}
+.tag.purple{background:var(--purple-bg);color:var(--purple)}
+.tag.teal{background:var(--teal-bg);color:var(--teal)}
+.tag.coral{background:var(--coral-bg);color:var(--coral)}
+.tag.amber{background:var(--amber-bg);color:var(--amber)}
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:1rem}
+.metric-item{border-radius:10px;padding:.9rem 1rem;position:relative;overflow:hidden}
+.metric-item .letter{font-size:1.8rem;font-weight:600;line-height:1;margin-bottom:.25rem}
+.metric-item .label{font-size:.9rem;font-weight:500;margin-bottom:.25rem}
+.metric-item .desc{font-size:.85rem;line-height:1.4;font-weight:300;opacity:.9}
+.v-conn{width:1.5px;height:18px;background:var(--fg);margin:0 auto;position:relative}
+.v-conn::after{content:'';position:absolute;bottom:-1px;left:-3px;border:solid var(--fg);border-width:0 1.5px 1.5px 0;padding:3px;transform:rotate(45deg)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start;margin-top:1.5rem}
+.two-col-wide{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:start;margin-top:1.2rem}
+.callout{padding:.8rem 1rem;background:var(--soft);border-radius:10px;margin-top:1rem}
+.callout p{font-size:.88rem;color:var(--muted);font-weight:300;line-height:1.5}
+.callout strong{font-weight:500;color:var(--fg)}
+.input-example{border:1px dashed var(--border);border-radius:10px;padding:1rem 1.2rem;margin-top:1rem}
+.input-example .ie-label{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+.input-example .ie-url{font-family:'DM Mono',monospace;font-size:.88rem;color:var(--purple);background:var(--purple-bg);padding:.3rem .6rem;border-radius:6px;display:inline-block;margin-bottom:.6rem}
+.input-example .ie-output{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;font-size:.85rem;color:var(--muted);font-weight:300}
+.input-example .ie-key{font-weight:500;color:var(--fg);font-size:.9rem}
+.link-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;border-radius:8px;background:var(--fg);color:var(--bg);font-size:.88rem;font-weight:500;text-decoration:none;margin-top:.8rem;transition:opacity .15s}
+.link-btn:hover{opacity:.85}
+.nav{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1rem;z-index:100;background:var(--card);border:1px solid var(--border);border-radius:40px;padding:.5rem .8rem;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.nav button{width:36px;height:36px;border-radius:50%;border:none;cursor:pointer;background:transparent;color:var(--fg);font-size:1rem;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.nav button:hover{background:var(--soft)}
+.nav button:disabled{opacity:.2;cursor:default}
+.nav button:disabled:hover{background:transparent}
+.nav-dots{display:flex;gap:8px;align-items:center}
+.nav-dot{width:10px;height:10px;border-radius:50%;background:#C4C3BC;transition:all .2s;cursor:pointer;border:none}
+.nav-dot:hover{background:#7A7972}
+.nav-dot.active{background:var(--fg);width:24px;height:10px;border-radius:10px}
+.slide.active .fade-up{animation:fadeUp .5s ease both}
+.slide.active .fade-up:nth-child(2){animation-delay:.07s}
+.slide.active .fade-up:nth-child(3){animation-delay:.14s}
+.slide.active .fade-up:nth-child(4){animation-delay:.21s}
+.slide.active .fade-up:nth-child(5){animation-delay:.28s}
+.slide.active .fade-up:nth-child(6){animation-delay:.35s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- ═══════════ SLIDE 0: Title ═══════════ -->
+<div class="slide active" data-slide="0">
+  <div class="slide-inner">
+    <div class="slide-num fade-up">Engineering requirements · for Yagna</div>
+    <h1 class="fade-up">Building the <strong>Shifu<br>platform ecosystem</strong></h1>
+    <p class="subtitle fade-up" style="max-width:42em">We're building two products — Venture OS for Shifu Ventures and Foundation OS for Shifu Foundation — with Attio as the shared source of truth connecting both. This document walks through what we want to achieve, the experience we're imagining, and the outcomes we need.</p>
+    <div class="callout fade-up" style="margin-top:2rem;max-width:42em">
+      <p><strong>What this is:</strong> Ideas, requirements, and early prototypes — not final decisions. Nothing here is a hard commitment on how things should be built. We want to learn from you what's possible, what's hard, and what the right path looks like.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SLIDE 1: Platform spine ═══════════ -->
+<div class="slide" data-slide="1">
+  <div class="slide-inner">
+    <div class="slide-num fade-up">01 — Platform spine</div>
+    <h2 class="fade-up"><strong>Attio</strong> as the central brain</h2>
+    <p class="subtitle fade-up">Attio is the shared base for both VOS and FOS — tracking people, companies, and relationships in one place, with both products reading from and writing back to it.</p>
+    <div style="margin-top:2rem" class="fade-up">
+      <div style="display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:.5rem">
+        <div class="flow-node n-teal" style="min-width:120px;text-align:center">VOS<small>Venture OS</small></div>
+        <div class="flow-arrow bi"></div>
+        <div class="flow-node n-dark" style="min-width:140px;text-align:center">Attio<small>Source of truth</small></div>
+        <div class="flow-arrow bi"></div>
+        <div class="flow-node n-teal" style="min-width:120px;text-align:center">FOS<small>Foundation OS</small></div>
+      </div>
+    </div>
+    <div class="cards cards-3 fade-up">
+      <div class="card card-accent teal">
+        <div class="card-label" style="color:var(--teal)">Product 1</div>
+        <h3>Venture OS (VOS)</h3>
+        <p>Shifu Ventures' operating system. Tracks the entire ecosystem — portfolio companies, investor updates, asks, deal flow, and relationships.</p>
+      </div>
+      <div class="card" style="border:2px solid var(--fg)">
+        <div class="card-label">Central hub</div>
+        <h3>Attio (CRM)</h3>
+        <p>Single source of truth. Tracks details, notes, and pipelines — mapped to both human contacts and company/org records.</p>
+      </div>
+      <div class="card card-accent teal">
+        <div class="card-label" style="color:var(--teal)">Product 2</div>
+        <h3>Foundation OS (FOS)</h3>
+        <p>Shifu Foundation's operating system. Powers patron discovery, college partnerships, and the AF / YI portal for aspiring founders.</p>
+      </div>
+    </div>
+    <div class="callout fade-up">
+      <p><strong>Key principle:</strong> Data flows bidirectionally — changes in VOS or FOS push back to Attio, and Attio updates propagate to both platforms. No one-way mirrors.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SLIDE 2: Personas ═══════════ -->
+<div class="slide" data-slide="2">
+  <div class="slide-inner">
+    <div class="slide-num fade-up">02 — Who are we looking for</div>
+    <h2 class="fade-up">The people we want to <strong>find</strong></h2>
+    <p class="subtitle fade-up">Across both platforms, the core goal is the same — make it effortless to discover the right people for the right purpose.</p>
+
+    <div class="fade-up" style="margin-top:2rem">
+      <svg width="100%" viewBox="0 0 680 165" style="max-width:680px" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- Col 1: Shifu Ventures -->
+        <rect x="20" y="10" width="200" height="148" rx="14" fill="none" stroke="#5CBFA3" stroke-width="1" stroke-dasharray="5 4" opacity=".5"/>
+        <text x="120" y="38" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="14" font-weight="500" fill="#0F8A6B" dominant-baseline="central">Shifu Ventures</text>
+
+        <rect x="40" y="62" width="160" height="36" rx="8" fill="#E6F5F0" stroke="#5CBFA3" stroke-width=".5"/>
+        <text x="120" y="82" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" font-weight="500" fill="#0F8A6B" dominant-baseline="central">Investors</text>
+
+        <rect x="40" y="110" width="160" height="36" rx="8" fill="#E6F5F0" stroke="#5CBFA3" stroke-width=".5"/>
+        <text x="120" y="130" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" font-weight="500" fill="#0F8A6B" dominant-baseline="central">Portfolio founders</text>
+
+        <!-- Col 2: SV Portcos -->
+        <rect x="240" y="10" width="200" height="148" rx="14" fill="none" stroke="#D85A30" stroke-width="1" stroke-dasharray="5 4" opacity=".5"/>
+        <text x="340" y="38" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="14" font-weight="500" fill="#D85A30" dominant-baseline="central">SV Portcos</text>
+
+        <rect x="260" y="62" width="160" height="36" rx="8" fill="#FDF0EB" stroke="#D85A30" stroke-width=".5"/>
+        <text x="340" y="82" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" font-weight="500" fill="#D85A30" dominant-baseline="central">Customers</text>
+
+        <rect x="260" y="110" width="160" height="36" rx="8" fill="#FDF0EB" stroke="#D85A30" stroke-width=".5"/>
+        <text x="340" y="130" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" font-weight="500" fill="#D85A30" dominant-baseline="central">Investors</text>
+
+        <!-- Col 3: Shifu Foundation -->
+        <rect x="460" y="10" width="200" height="148" rx="14" fill="none" stroke="#9B90F0" stroke-width="1" stroke-dasharray="5 4" opacity=".5"/>
+        <text x="560" y="38" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="14" font-weight="500" fill="#6B5CE7" dominant-baseline="central">Shifu Foundation</text>
+
+        <rect x="480" y="62" width="160" height="36" rx="8" fill="#F0EEFE" stroke="#9B90F0" stroke-width=".5"/>
+        <text x="560" y="82" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" font-weight="500" fill="#6B5CE7" dominant-baseline="central">Patrons</text>
+
+        <rect x="480" y="110" width="160" height="36" rx="8" fill="#F0EEFE" stroke="#9B90F0" stroke-width=".5"/>
+        <text x="560" y="130" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" font-weight="500" fill="#6B5CE7" dominant-baseline="central">Sponsors</text>
+
+      </svg>
+    </div>
+
+    <div class="callout fade-up" style="margin-top:1rem">
+      <p><strong>The shared goal:</strong> Across all three, the platform needs to make it intuitive to discover, evaluate, and connect with the right people — whether that's an investor for Shifu Ventures, a customer for a portfolio company, or a patron for the foundation.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SLIDE 3: Venture OS ═══════════ -->
+<div class="slide" data-slide="3">
+  <div class="slide-inner">
+    <div class="slide-num fade-up">03 — Venture OS</div>
+    <h2 class="fade-up"><strong>VOS</strong> — Venture OS</h2>
+    <p class="subtitle fade-up">Venture OS is the platform we use at Shifu Ventures to run our entire ecosystem. It's live and in use today.</p>
+    <div class="two-col fade-up">
+      <div>
+        <div class="card" style="border-top:3px solid var(--teal)">
+          <div class="card-label" style="color:var(--teal)">What VOS does</div>
+          <h3>Shifu Ventures' operating system</h3>
+          <p style="margin-bottom:.8rem">The central platform where we manage portfolio companies, share updates with our investors, surface asks, track deal flow, and maintain our entire network of relationships.</p>
+          <div class="tags">
+            <span class="tag teal">Portfolio tracking</span>
+            <span class="tag teal">Investor updates</span>
+            <span class="tag teal">Deal flow</span>
+            <span class="tag teal">Asks & intros</span>
+            <span class="tag teal">Network management</span>
+          </div>
+          <a href="https://dist-theta-ten-98.vercel.app/" target="_blank" class="link-btn" style="margin-top:1.2rem">View Venture OS &rarr;</a>
+        </div>
+      </div>
+      <div>
+        <div class="callout" style="margin-top:0">
+          <p><strong>Why mention VOS here?</strong> VOS and FOS share the same spine — Attio. They exchange data bidirectionally and share contact/org records. Understanding VOS gives context for what we're building next with FOS.</p>
+        </div>
+        <div class="callout">
+          <p><strong>What's not changing:</strong> VOS is live and working. This document is focused on the new engineering work required for Foundation OS. VOS is here for context only.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SLIDE 3: Foundation OS overview ═══════════ -->
+<div class="slide" data-slide="4">
+  <div class="slide-inner">
+    <div class="slide-num fade-up">04 — Foundation OS</div>
+    <h2 class="fade-up">Two faces of <strong>FOS</strong></h2>
+    <p class="subtitle fade-up">A public portal for aspiring founders, and a powerful internal admin for the Shifu Foundation team.</p>
+    <div class="two-col fade-up">
+      <div class="card" style="border-top:3px solid var(--teal)">
+        <div class="card-label" style="color:var(--teal)">Public-facing</div>
+        <h3>AF / YI — Aspiring Founders, Young Indians</h3>
+        <p style="margin-bottom:.7rem">A portal for aspiring founders across India to discover resources, find direction, and connect with the startup ecosystem.</p>
+        <div class="tags">
+          <span class="tag teal">Curated courses</span>
+          <span class="tag teal">Inspirational content</span>
+          <span class="tag teal">Incubator & accelerator discovery</span>
+          <span class="tag teal">Mentor connections</span>
+          <span class="tag teal">Idea database</span>
+          <span class="tag teal">Basic auth</span>
+        </div>
+        <p style="margin-top:.8rem;font-size:.85rem;color:var(--muted);font-weight:300;line-height:1.5;font-style:italic">We curate and publish content; aspiring founders browse, filter, and explore. Data sources include incubator directories, mentor networks, and more.</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--purple)">
+        <div class="card-label" style="color:var(--purple)">Internal ops</div>
+        <h3>Admin — Foundation team</h3>
+        <p style="margin-bottom:.7rem">The internal engine for Shifu Foundation's two core goals: finding patrons and finalizing college partners across every district.</p>
+        <div style="margin-top:.8rem;display:flex;gap:.7rem">
+          <div style="flex:1;background:var(--purple-bg);border-radius:8px;padding:.7rem;text-align:center">
+            <div style="font-weight:500;font-size:.9rem;color:var(--purple)">Patrons</div>
+            <div style="font-size:.78rem;color:var(--purple);opacity:.7;margin-top:2px">Donor discovery</div>
+          </div>
+          <div style="flex:1;background:var(--coral-bg);border-radius:8px;padding:.7rem;text-align:center">
+            <div style="font-weight:500;font-size:.9rem;color:var(--coral)">College partners</div>
+            <div style="font-size:.78rem;color:var(--coral);opacity:.7;margin-top:2px">District-level coverage</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SLIDE 4: Patron Discovery ═══════════ -->
+<div class="slide" data-slide="5">
+  <div class="slide-inner">
+    <div class="slide-num fade-up">05 — Patron discovery</div>
+    <h2 class="fade-up">The <strong>intelligence layer</strong> for patrons</h2>
+    <p class="subtitle fade-up">Feed a LinkedIn profile or bulk-upload an alumni network — get back structured data with a scored profile and a way to connect.</p>
+    <div class="two-col-wide fade-up">
+      <div>
+        <div class="pipeline" style="margin-top:.8rem">
+          <div class="pipe-step">
+            <div class="pipe-dot purple"></div>
+            <div class="pipe-content">
+              <h4>Single profile input</h4>
+              <p>Paste a LinkedIn URL. System enriches and extracts structured data about the person.</p>
+            </div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-dot purple"></div>
+            <div class="pipe-content">
+              <h4>Bulk upload</h4>
+              <p>Feed an alumni directory or network list — e.g., the NIT Warangal 2008 batch, or similar alumni groups we have access to. System processes all profiles in batch.</p>
+            </div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-dot amber"></div>
+            <div class="pipe-content">
+              <h4>Structured data extraction</h4>
+              <p>For each person, extract: home district (with confidence score), college, current company, career history. The home district + confidence is the key output — e.g., "Siwan, 80% confident."</p>
+            </div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-dot coral"></div>
+            <div class="pipe-content">
+              <h4>AAA scoring</h4>
+              <p>Each person scored on Accessibility, Affinity, and Ability.</p>
+            </div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-dot teal"></div>
+            <div class="pipe-content">
+              <h4>Connection strategy</h4>
+              <p>What's the best way to reach this person? Surface mutual connections, alumni overlap, shared networks, or warm intro paths.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="metric-grid">
+          <div class="metric-item" style="background:var(--purple-bg);color:var(--purple)">
+            <div class="letter">A</div>
+            <div class="label">Accessibility</div>
+            <div class="desc">How reachable is this person? Sundar Pichai = low. Regional founder with mutual connections = high.</div>
+          </div>
+          <div class="metric-item" style="background:var(--coral-bg);color:var(--coral)">
+            <div class="letter">A</div>
+            <div class="label">Affinity</div>
+            <div class="desc">How connected to their home district? Years spent there, alumni ties, local involvement.</div>
+          </div>
+          <div class="metric-item" style="background:var(--amber-bg);color:var(--amber)">
+            <div class="letter">A</div>
+            <div class="label">Ability</div>
+            <div class="desc">How able to donate? Seniority, company stage, funding history, founder tenure.</div>
+          </div>
+        </div>
+        <div class="input-example" style="margin-top:1rem">
+          <div class="ie-label">Example — bulk upload</div>
+          <div class="ie-url">NIT Warangal 2008 alumni batch</div>
+          <div class="ie-output">
+            <span class="ie-key">Profiles processed</span><span>342 alumni</span>
+            <span class="ie-key">Home districts inferred</span><span>298 (87% with 70%+ confidence)</span>
+            <span class="ie-key">Top patron lead</span><span>Ritik Kumar — Siwan (80%) — A:7 A:4 A:6</span>
+            <span class="ie-key">Connection path</span><span>2 mutual connections via NITW alumni network</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SLIDE 5: Patron prototype ═══════════ -->
+<div class="slide" data-slide="6">
+  <div class="slide-inner">
+    <div class="slide-num fade-up">06 — Patron interface</div>
+    <h2 class="fade-up">How we envision the <strong>patron dashboard</strong></h2>
+    <p class="subtitle fade-up" style="margin-bottom:1rem">After uploading a batch or adding individual profiles, this is what the admin sees — a scored, sortable list of potential patrons.</p>
+
+    <div class="fade-up" style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+      <!-- Top bar -->
+      <div style="padding:.7rem 1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.6rem">
+        <span style="font-size:.9rem;font-weight:500">Patrons</span>
+        <span style="font-size:.75rem;color:var(--muted);margin-left:.3rem">342 profiles</span>
+        <div style="margin-left:auto;display:flex;gap:.5rem">
+          <button style="font-family:inherit;font-size:.78rem;padding:.35rem .8rem;border:1px dashed var(--border);border-radius:6px;background:var(--bg);color:var(--muted);cursor:not-allowed">Bulk upload</button>
+          <button style="font-family:inherit;font-size:.78rem;padding:.35rem .8rem;border:1px solid var(--purple);border-radius:6px;background:var(--purple-bg);color:var(--purple);cursor:not-allowed;font-weight:500">+ Add patron</button>
+        </div>
+      </div>
+      <!-- Table header -->
+      <div style="display:grid;grid-template-columns:1.3fr .8fr .45fr .45fr .45fr .45fr .9fr .7fr;padding:.45rem 1rem;border-bottom:1px solid var(--border);font-size:.68rem;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.05em">
+        <span>Name</span><span>Home district</span><span>Acc.</span><span>Aff.</span><span>Abl.</span><span>Score</span><span>Email</span><span>LinkedIn</span>
+      </div>
+      <!-- Rows -->
+      <div style="display:grid;grid-template-columns:1.3fr .8fr .45fr .45fr .45fr .45fr .9fr .7fr;padding:.5rem 1rem;border-bottom:1px solid var(--border);align-items:center;font-size:.82rem">
+        <span style="font-weight:500">Ritik Kumar</span>
+        <span>Siwan <span style="color:var(--teal);font-size:.72rem;font-weight:500">80%</span></span>
+        <span style="color:var(--purple);font-weight:500">7</span>
+        <span style="color:var(--coral);font-weight:500">4</span>
+        <span style="color:var(--amber);font-weight:500">6</span>
+        <span style="font-weight:600">5.7</span>
+        <span style="font-size:.75rem;color:var(--muted)">ritik@gmail.com</span>
+        <span style="font-size:.75rem"><a href="#" style="color:var(--purple);text-decoration:none">Profile ↗</a></span>
+      </div>
+      <div style="display:grid;grid-template-columns:1.3fr .8fr .45fr .45fr .45fr .45fr .9fr .7fr;padding:.5rem 1rem;border-bottom:1px solid var(--border);align-items:center;font-size:.82rem">
+        <span style="font-weight:500">Priya Sharma</span>
+        <span>Warangal <span style="color:var(--teal);font-size:.72rem;font-weight:500">92%</span></span>
+        <span style="color:var(--purple);font-weight:500">8</span>
+        <span style="color:var(--coral);font-weight:500">7</span>
+        <span style="color:var(--amber);font-weight:500">6</span>
+        <span style="font-weight:600">7.0</span>
+        <span style="font-size:.75rem;color:var(--muted)">priya.s@outlook.com</span>
+        <span style="font-size:.75rem"><a href="#" style="color:var(--purple);text-decoration:none">Profile ↗</a></span>
+      </div>
+      <div style="display:grid;grid-template-columns:1.3fr .8fr .45fr .45fr .45fr .45fr .9fr .7fr;padding:.5rem 1rem;border-bottom:1px solid var(--border);align-items:center;font-size:.82rem">
+        <span style="font-weight:500">Arjun Reddy</span>
+        <span>Karimnagar <span style="color:var(--teal);font-size:.72rem;font-weight:500">65%</span></span>
+        <span style="color:var(--purple);font-weight:500">5</span>
+        <span style="color:var(--coral);font-weight:500">8</span>
+        <span style="color:var(--amber);font-weight:500">7</span>
+        <span style="font-weight:600">6.7</span>
+        <span style="font-size:.75rem;color:var(--border)">—</span>
+        <span style="font-size:.75rem"><a href="#" style="color:var(--purple);text-decoration:none">Profile ↗</a></span>
+      </div>
+      <div style="display:grid;grid-template-columns:1.3fr .8fr .45fr .45fr .45fr .45fr .9fr .7fr;padding:.5rem 1rem;border-bottom:1px solid var(--border);align-items:center;font-size:.82rem">
+        <span style="font-weight:500">Neha Gupta</span>
+        <span>Patna <span style="color:var(--teal);font-size:.72rem;font-weight:500">88%</span></span>
+        <span style="color:var(--purple);font-weight:500">6</span>
+        <span style="color:var(--coral);font-weight:500">5</span>
+        <span style="color:var(--amber);font-weight:500">8</span>
+        <span style="font-weight:600">6.3</span>
+        <span style="font-size:.75rem;color:var(--muted)">neha.g@yahoo.com</span>
+        <span style="font-size:.75rem"><a href="#" style="color:var(--purple);text-decoration:none">Profile ↗</a></span>
+      </div>
+      <div style="display:grid;grid-template-columns:1.3fr .8fr .45fr .45fr .45fr .45fr .9fr .7fr;padding:.5rem 1rem;align-items:center;font-size:.82rem">
+        <span style="font-weight:500">Vikram Singh</span>
+        <span>Gaya <span style="color:var(--teal);font-size:.72rem;font-weight:500">74%</span></span>
+        <span style="color:var(--purple);font-weight:500">4</span>
+        <span style="color:var(--coral);font-weight:500">6</span>
+        <span style="color:var(--amber);font-weight:500">5</span>
+        <span style="font-weight:600">5.0</span>
+        <span style="font-size:.75rem;color:var(--muted)">vikram@gmail.com</span>
+        <span style="font-size:.75rem;color:var(--border)">—</span>
+      </div>
+    </div>
+    <p class="fade-up" style="font-size:.8rem;color:var(--muted);margin-top:.8rem;font-style:italic;font-weight:300">Rough prototype — shows the kind of output we're imagining after a bulk upload. Columns, scoring, and contact paths are all indicative.</p>
+  </div>
+</div>
+
+<!-- ═══════════ SLIDE 6: College Partners ═══════════ -->
+<div class="slide" data-slide="7">
+  <div class="slide-inner">
+    <div class="slide-num fade-up">07 — College partners</div>
+    <h2 class="fade-up">Top 3 colleges across <strong>all 800 districts</strong></h2>
+    <p class="subtitle fade-up">The goal is full coverage — identify and finalize the top 3 college partners in every district across India. State by state, district by district.</p>
+    <div class="two-col-wide fade-up">
+      <div>
+        <div class="pipeline" style="margin-top:.8rem">
+          <div class="pipe-step">
+            <div class="pipe-dot teal"></div>
+            <div class="pipe-content">
+              <h4>Input — district name</h4>
+              <p>Admin enters a district (e.g., "Siwan" or "Patna"). System surfaces all known colleges in that district.</p>
+            </div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-dot amber"></div>
+            <div class="pipe-content">
+              <h4>College discovery & enrichment</h4>
+              <p>Pull all colleges from NIRF, AICTE, UGC databases, and web sources. Enrich with: student count, placement stats, E-cell presence, key contacts.</p>
+            </div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-dot coral"></div>
+            <div class="pipe-content">
+              <h4>Scoring / ranking — open question</h4>
+              <p>We need a way to rank colleges within a district by how well they fit our needs. One idea is applying the same AAA framework we use for patrons, but we're open to whatever method works best here — this is something we'd love input on.</p>
+            </div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-dot purple"></div>
+            <div class="pipe-content">
+              <h4>Shortlist top 3</h4>
+              <p>For each district, select the top 3 colleges. Track status: closed (partner confirmed), in talk, or under discussion. Only one college per district can be finalized.</p>
+            </div>
+          </div>
+        </div>
+        <div class="callout">
+          <p><strong>To discuss in person:</strong> The exact criteria for shortlisting and the workflow for finalizing a college partner. Let's align on this together — 5 minutes in person will save us a lot of back-and-forth.</p>
+        </div>
+      </div>
+      <div>
+        <div class="callout" style="margin-top:0;border-left:3px solid var(--coral);padding-left:1rem;border-radius:0">
+          <p><strong>The core idea:</strong> Find the top 3 colleges in each of India's ~800 districts, talk to them, and close one partner per district. The system should help us discover, compare, and track — district by district, state by state.</p>
+        </div>
+        <div class="callout" style="border-left:3px solid var(--amber);padding-left:1rem;border-radius:0">
+          <p><strong>On scoring method:</strong> For patrons, we're fairly set on the AAA framework (Accessibility, Affinity, Ability). For colleges, we're not sure if the same framework applies or if a different approach would work better. We'd love your thinking on how to approach this — what signals matter, and what's a practical way to rank colleges within a district.</p>
+        </div>
+        <div class="input-example" style="margin-top:1rem">
+          <div class="ie-label">What the output looks like</div>
+          <div class="ie-url" style="background:var(--teal-bg);color:var(--teal)">District: Siwan → 3 colleges selected</div>
+          <div style="font-size:.85rem;color:var(--muted);line-height:1.6;font-weight:300">
+            <div style="display:flex;justify-content:space-between;padding:.3rem 0;border-bottom:1px solid var(--border)">
+              <span style="font-weight:500;color:var(--fg)">1. XYZ Engineering College</span>
+              <span style="display:flex;align-items:center;gap:.3rem"><span style="width:8px;height:8px;border-radius:50%;background:#2EAE6D;display:inline-block"></span><span style="color:#2EAE6D;font-weight:500;font-size:.78rem">Closed</span></span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:.3rem 0;border-bottom:1px solid var(--border)">
+              <span style="font-weight:500;color:var(--fg)">2. ABC Polytechnic</span>
+              <span style="display:flex;align-items:center;gap:.3rem"><span style="width:8px;height:8px;border-radius:50%;background:#E5A822;display:inline-block"></span><span style="color:#E5A822;font-weight:500;font-size:.78rem">In talk</span></span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:.3rem 0">
+              <span style="font-weight:500;color:var(--fg)">3. District Science College</span>
+              <span style="display:flex;align-items:center;gap:.3rem"><span style="width:8px;height:8px;border-radius:50%;background:#B0AFA8;display:inline-block"></span><span style="color:#B0AFA8;font-weight:500;font-size:.78rem">Under discussion</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SLIDE 8: College prototype ═══════════ -->
+<div class="slide" data-slide="8">
+  <div class="slide-inner">
+    <div class="slide-num fade-up">08 — College partners interface</div>
+    <h2 class="fade-up">How we envision <strong>the interface</strong></h2>
+    <p class="subtitle fade-up" style="margin-bottom:1rem">State-by-state view. Select a state → see districts → pick top 3 colleges per district → track status. When one college is closed (green), the other two are removed — one partner per district.</p>
+
+    <div class="fade-up" id="proto-app" style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+      <!-- State selector bar -->
+      <div style="padding:.7rem 1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.8rem">
+        <span style="font-size:.8rem;font-weight:500;color:var(--muted)">State:</span>
+        <select id="proto-state" style="font-family:inherit;font-size:.85rem;padding:.3rem .6rem;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer">
+          <option value="TS">Telangana</option>
+          <option value="BR">Bihar</option>
+          <option value="AP">Andhra Pradesh</option>
+        </select>
+        <div style="margin-left:auto;display:flex;gap:.8rem;font-size:.72rem;color:var(--muted)">
+          <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#2EAE6D;margin-right:3px;vertical-align:middle"></span>Closed</span>
+          <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#E5A822;margin-right:3px;vertical-align:middle"></span>In talk</span>
+          <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#B0AFA8;margin-right:3px;vertical-align:middle"></span>Under discussion</span>
+        </div>
+      </div>
+      <!-- Table header -->
+      <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;padding:.5rem 1rem;border-bottom:1px solid var(--border);font-size:.72rem;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.05em">
+        <span>District</span><span>College 1</span><span>College 2</span><span>College 3</span>
+      </div>
+      <div id="proto-rows"></div>
+    </div>
+
+    <p class="fade-up" style="font-size:.8rem;color:var(--muted);margin-top:.8rem;font-style:italic;font-weight:300">This is a rough prototype to show the idea — not a final design. Select a state, pick colleges from dropdowns, change status. When a college is marked "Closed", that district is locked.</p>
+  </div>
+</div>
+
+<!-- ═══════════ SLIDE 9: Full picture ═══════════ -->
+<div class="slide" data-slide="9">
+  <div class="slide-inner">
+    <div class="slide-num fade-up">09 — The full picture</div>
+    <h2 class="fade-up">How it all <strong>connects</strong></h2>
+    <div class="fade-up" style="margin-top:1.2rem">
+      <div style="display:flex;justify-content:center;margin-bottom:1.5rem">
+        <svg width="100%" viewBox="0 0 680 405" style="max-width:680px" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M2 2L8 5L2 8" fill="none" stroke="#1A1A18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <!-- Row 0: VOS ↔ Attio ↔ FOS -->
+          <rect x="80" y="24" width="100" height="40" rx="8" fill="#E6F5F0" stroke="#5CBFA3" stroke-width=".5"/>
+          <text x="130" y="44" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="14" font-weight="500" fill="#0F8A6B" dominant-baseline="central">VOS</text>
+          <rect x="265" y="14" width="150" height="56" rx="10" fill="#1A1A18"/>
+          <text x="340" y="35" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="14" font-weight="500" fill="#FAFAF8" dominant-baseline="central">Attio</text>
+          <text x="340" y="53" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#FAFAF8" opacity=".75" dominant-baseline="central">Source of truth</text>
+          <rect x="500" y="24" width="100" height="40" rx="8" fill="#E6F5F0" stroke="#5CBFA3" stroke-width=".5"/>
+          <text x="550" y="44" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="14" font-weight="500" fill="#0F8A6B" dominant-baseline="central">FOS</text>
+          <line x1="182" y1="44" x2="263" y2="44" stroke="#1A1A18" stroke-width="1.5" marker-start="url(#ah)" marker-end="url(#ah)"/>
+          <line x1="417" y1="44" x2="498" y2="44" stroke="#1A1A18" stroke-width="1.5" marker-start="url(#ah)" marker-end="url(#ah)"/>
+          <!-- FOS branches -->
+          <path d="M550,64 V86" fill="none" stroke="#1A1A18" stroke-width="1.5"/>
+          <line x1="370" y1="86" x2="550" y2="86" stroke="#1A1A18" stroke-width="1.5"/>
+          <path d="M370,86 V106" fill="none" stroke="#1A1A18" stroke-width="1.5" marker-end="url(#ah)"/>
+          <path d="M530,86 V106" fill="none" stroke="#1A1A18" stroke-width="1.5" marker-end="url(#ah)"/>
+          <!-- AF/YI | Admin -->
+          <rect x="305" y="110" width="130" height="44" rx="8" fill="#E6F5F0" stroke="#5CBFA3" stroke-width=".5"/>
+          <text x="370" y="126" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" font-weight="500" fill="#0F8A6B" dominant-baseline="central">AF / YI</text>
+          <text x="370" y="143" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#0F8A6B" opacity=".75" dominant-baseline="central">Public portal</text>
+          <rect x="470" y="110" width="120" height="44" rx="8" fill="#F0EEFE" stroke="#9B90F0" stroke-width=".5"/>
+          <text x="530" y="126" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" font-weight="500" fill="#6B5CE7" dominant-baseline="central">Admin</text>
+          <text x="530" y="143" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#6B5CE7" opacity=".75" dominant-baseline="central">Internal team</text>
+          <!-- Admin branches -->
+          <path d="M530,154 V174" fill="none" stroke="#1A1A18" stroke-width="1.5"/>
+          <line x1="290" y1="174" x2="540" y2="174" stroke="#1A1A18" stroke-width="1.5"/>
+          <path d="M290,174 V194" fill="none" stroke="#1A1A18" stroke-width="1.5" marker-end="url(#ah)"/>
+          <path d="M540,174 V194" fill="none" stroke="#1A1A18" stroke-width="1.5" marker-end="url(#ah)"/>
+          <!-- Patrons | College partners -->
+          <rect x="222" y="198" width="136" height="44" rx="8" fill="#F0EEFE" stroke="#9B90F0" stroke-width=".5"/>
+          <text x="290" y="214" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" font-weight="500" fill="#6B5CE7" dominant-baseline="central">Patrons</text>
+          <text x="290" y="231" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#6B5CE7" opacity=".75" dominant-baseline="central">AAA scoring</text>
+          <rect x="462" y="198" width="156" height="44" rx="8" fill="#FDF0EB" stroke="#D85A30" stroke-width=".5"/>
+          <text x="540" y="214" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" font-weight="500" fill="#D85A30" dominant-baseline="central">College partners</text>
+          <text x="540" y="231" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#D85A30" opacity=".75" dominant-baseline="central">Top 3 per district</text>
+          <!-- Patron inputs -->
+          <path d="M290,242 V258" fill="none" stroke="#1A1A18" stroke-width="1.5"/>
+          <line x1="190" y1="258" x2="390" y2="258" stroke="#1A1A18" stroke-width="1.5"/>
+          <path d="M190,258 V274" fill="none" stroke="#1A1A18" stroke-width="1.5" marker-end="url(#ah)"/>
+          <path d="M290,258 V274" fill="none" stroke="#1A1A18" stroke-width="1.5" marker-end="url(#ah)"/>
+          <path d="M390,258 V274" fill="none" stroke="#1A1A18" stroke-width="1.5" marker-end="url(#ah)"/>
+          <rect x="145" y="278" width="90" height="30" rx="6" fill="#F2F2EE" stroke="#E8E8E4" stroke-width=".5"/>
+          <text x="190" y="295" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" fill="#636360" dominant-baseline="central">LinkedIn</text>
+          <rect x="244" y="278" width="92" height="30" rx="6" fill="#F2F2EE" stroke="#E8E8E4" stroke-width=".5"/>
+          <text x="290" y="295" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" fill="#636360" dominant-baseline="central">Alumni lists</text>
+          <rect x="345" y="278" width="90" height="30" rx="6" fill="#F2F2EE" stroke="#E8E8E4" stroke-width=".5"/>
+          <text x="390" y="295" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" fill="#636360" dominant-baseline="central">Bulk CSV</text>
+          <path d="M290,308 V330" fill="none" stroke="#1A1A18" stroke-width="1.5" marker-end="url(#ah)"/>
+          <rect x="196" y="334" width="188" height="44" rx="8" fill="#F0EEFE" stroke="#9B90F0" stroke-width=".5"/>
+          <text x="290" y="350" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="500" fill="#6B5CE7" dominant-baseline="central">AAA + home district</text>
+          <text x="290" y="367" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#6B5CE7" opacity=".75" dominant-baseline="central">+ confidence + connection path</text>
+          <!-- College inputs -->
+          <path d="M540,242 V274" fill="none" stroke="#1A1A18" stroke-width="1.5" marker-end="url(#ah)"/>
+          <rect x="487" y="278" width="106" height="30" rx="6" fill="#F2F2EE" stroke="#E8E8E4" stroke-width=".5"/>
+          <text x="540" y="295" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" fill="#636360" dominant-baseline="central">District name</text>
+          <path d="M540,308 V330" fill="none" stroke="#1A1A18" stroke-width="1.5" marker-end="url(#ah)"/>
+          <rect x="456" y="334" width="168" height="44" rx="8" fill="#FDF0EB" stroke="#D85A30" stroke-width=".5"/>
+          <text x="540" y="350" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="500" fill="#D85A30" dominant-baseline="central">Ranked colleges</text>
+          <text x="540" y="367" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#D85A30" opacity=".75" dominant-baseline="central">scored & shortlisted</text>
+        </svg>
+      </div>
+      <div class="cards cards-2 fade-up">
+        <div class="card card-accent purple">
+          <h3>What we'd like to understand</h3>
+          <ul style="font-size:.9rem;color:var(--muted);line-height:1.7;font-weight:300;padding-left:1.1rem;margin-top:.4rem">
+            <li style="margin-bottom:.3rem">We've shared the outcome we want — is this achievable? What's realistic and what's a stretch?</li>
+            <li style="margin-bottom:.3rem">If you were building this, where would you start? What would you prototype first?</li>
+            <li style="margin-bottom:.3rem">For the patron intelligence layer — extracting home districts from LinkedIn data, scoring people, suggesting connection paths — how would you approach this?</li>
+            <li style="margin-bottom:.3rem">For the college coverage system — pulling college data for 800 districts and letting us manage it state by state — how complex is this?</li>
+            <li style="margin-bottom:.3rem">What are the things we're probably not thinking about that could become problems later?</li>
+            <li>How long does something like this take? What's a rough 2-week vs. 2-month picture?</li>
+          </ul>
+        </div>
+        <div class="card card-accent teal">
+          <h3>How we see this conversation</h3>
+          <ul style="font-size:.9rem;color:var(--muted);line-height:1.7;font-weight:300;padding-left:1.1rem;margin-top:.4rem">
+            <li style="margin-bottom:.3rem">We're not engineers — we're sharing what we want to achieve and the experience we're imagining.</li>
+            <li style="margin-bottom:.3rem">Nothing in this document is a hard commitment on implementation. These are ideas and requirements, not architecture decisions.</li>
+            <li style="margin-bottom:.3rem">We want your perspective on feasibility, approach, and the right path forward.</li>
+            <li>You tell us what's possible. We'll figure out priorities together.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SLIDE 9: Thank you ═══════════ -->
+<div class="slide" data-slide="10">
+  <div class="slide-inner" style="text-align:center">
+    <h1 class="fade-up" style="font-size:2.8rem">Thank you<strong>.</strong></h1>
+    <p class="subtitle fade-up" style="margin:1rem auto 0;text-align:center">Looking forward to your thoughts on this. Let's figure out the right path together.</p>
+  </div>
+</div>
+
+</div>
+
+<div class="nav">
+  <button id="prev" onclick="go(-1)" disabled>&#8592;</button>
+  <div class="nav-dots" id="dots"></div>
+  <button id="next" onclick="go(1)">&#8594;</button>
+</div>
+
+<script>
+const slides=document.querySelectorAll('.slide');const dots=document.getElementById('dots');const total=slides.length;let cur=0;
+for(let i=0;i<total;i++){const d=document.createElement('button');d.className='nav-dot'+(i===0?' active':'');d.onclick=()=>goTo(i);dots.appendChild(d)}
+function goTo(n){if(n<0||n>=total)return;slides[cur].classList.remove('active');dots.children[cur].classList.remove('active');cur=n;slides[cur].classList.add('active');dots.children[cur].classList.add('active');document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===total-1}
+function go(d){goTo(cur+d)}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1)});
+
+var DB={
+  TS:[
+    {d:'Hyderabad',c:['JNTU Hyderabad','Osmania University','CBIT','IIIT Hyderabad','Muffakham Jah'],picked:[0,1,2],s:['closed','in_talk','gray']},
+    {d:'Warangal',c:['NIT Warangal','Kakatiya University','SR Engineering','KITSW','Vaagdevi'],picked:[0,-1,-1],s:['closed','','']},
+    {d:'Karimnagar',c:['KITS Karimnagar','Vivekananda Inst','Sree Chaitanya','Balaji Inst'],picked:[0,-1,-1],s:['gray','','']},
+    {d:'Khammam',c:['KU College of Engg','SR Engg Khammam','MVR College'],picked:[-1,-1,-1],s:['','','']},
+    {d:'Nizamabad',c:['BNREC','Govt Polytechnic','Nizam College','Priyadarshini'],picked:[0,1,-1],s:['in_talk','gray','']}
+  ],
+  BR:[
+    {d:'Patna',c:['NIT Patna','Patna University','Chanakya NLU','IIT Patna'],picked:[0,1,-1],s:['in_talk','gray','']},
+    {d:'Siwan',c:['Siwan Engg College','JP University','Siwan Polytechnic'],picked:[0,-1,-1],s:['gray','','']},
+    {d:'Muzaffarpur',c:['Muzaffarpur Inst','BRA Bihar Univ','LN Mishra Inst'],picked:[-1,-1,-1],s:['','','']},
+    {d:'Gaya',c:['Gaya College','Magadh University','Buddha Inst','IIT Gaya Campus'],picked:[0,-1,-1],s:['closed','','']}
+  ],
+  AP:[
+    {d:'Tirupati',c:['SV University','SPMVV','SVCE Tirupati','Sri Padmavati Poly'],picked:[0,-1,-1],s:['closed','','']},
+    {d:'Visakhapatnam',c:['Andhra University','GITAM','Gayatri Inst','Vignan Inst'],picked:[0,1,-1],s:['in_talk','gray','']},
+    {d:'Guntur',c:['Vignan University','RVR & JC','Bapatla Engg','Narasaraopeta Inst'],picked:[-1,-1,-1],s:['','','']},
+    {d:'Kurnool',c:['GPREC Kurnool','Kurnool Engg','Rayalaseema Univ'],picked:[0,-1,-1],s:['gray','','']}
+  ]
+};
+var COL={closed:'#2EAE6D',in_talk:'#E5A822',gray:'#B0AFA8'};
+var NEXT={gray:'in_talk',in_talk:'closed',closed:'gray'};
+var curState='TS';
+
+function render(){
+  var rows=document.getElementById('proto-rows');rows.innerHTML='';
+  DB[curState].forEach(function(row,ri){
+    var isClosed=row.s.indexOf('closed')!==-1;
+    var el=document.createElement('div');
+    el.style.cssText='display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;padding:.55rem 1rem;border-bottom:1px solid #E8E8E4;align-items:center;font-size:.82rem';
+    var h='<span style="font-weight:500">'+row.d+'</span>';
+    if(isClosed){
+      var ci=row.s.indexOf('closed');
+      var nm=row.picked[ci]>=0?row.c[row.picked[ci]]:'';
+      h+='<span style="display:flex;align-items:center;gap:.5rem">';
+      h+='<span onclick="cycleDot(\''+curState+'\','+ri+','+ci+')" style="width:10px;height:10px;border-radius:50%;background:#2EAE6D;flex-shrink:0;cursor:pointer;transition:transform .1s" onmouseenter="this.style.transform=\'scale(1.3)\'" onmouseleave="this.style.transform=\'scale(1)\'"></span>';
+      h+='<span style="color:#1A1A18;font-weight:500">'+nm+'</span></span>';
+      h+='<span style="color:#D8D8D4;font-size:.78rem">—</span>';
+      h+='<span style="color:#D8D8D4;font-size:.78rem">—</span>';
+    } else {
+      for(var i=0;i<3;i++){
+        var st=row.s[i];var pi=row.picked[i];
+        if(pi>=0&&st){
+          h+='<span style="display:flex;align-items:center;gap:.5rem">';
+          h+='<span onclick="cycleDot(\''+curState+'\','+ri+','+i+')" style="width:10px;height:10px;border-radius:50%;background:'+(COL[st]||'#B0AFA8')+';flex-shrink:0;cursor:pointer;transition:transform .1s" onmouseenter="this.style.transform=\'scale(1.3)\'" onmouseleave="this.style.transform=\'scale(1)\'"></span>';
+          h+='<span style="color:#1A1A18">'+row.c[pi]+'</span></span>';
+        } else {
+          var used=[];for(var j=0;j<3;j++){if(row.picked[j]>=0)used.push(row.picked[j])}
+          h+='<span><select data-ri="'+ri+'" data-ci="'+i+'" onchange="pickC(this)" style="font-family:inherit;font-size:.78rem;padding:.2rem .4rem;border:1px dashed #E8E8E4;border-radius:4px;background:#FAFAF8;color:#B0AFA8;cursor:pointer">';
+          h+='<option value="">— select —</option>';
+          for(var k=0;k<row.c.length;k++){if(used.indexOf(k)===-1)h+='<option value="'+k+'">'+row.c[k]+'</option>'}
+          h+='</select></span>';
+        }
+      }
+    }
+    el.innerHTML=h;rows.appendChild(el);
+  });
+}
+
+function cycleDot(state,ri,ci){
+  var cur=DB[state][ri].s[ci];
+  var nxt=NEXT[cur]||'gray';
+  if(nxt==='closed'){
+    for(var i=0;i<3;i++){if(DB[state][ri].s[i]==='closed'&&i!==ci){nxt='gray'}}
+  }
+  DB[state][ri].s[ci]=nxt;
+  render();
+}
+
+function pickC(sel){
+  var ri=+sel.dataset.ri,ci=+sel.dataset.ci,val=+sel.value;
+  if(isNaN(val))return;
+  DB[curState][ri].picked[ci]=val;
+  DB[curState][ri].s[ci]='gray';
+  render();
+}
+
+document.getElementById('proto-state').addEventListener('change',function(){curState=this.value;render()});
+render();
+</script>
+</body>
+</html>
